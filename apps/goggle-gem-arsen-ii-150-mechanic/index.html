@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Goggle Gem – Arsen II 150 Mechanic</title>
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <meta name="theme-color" content="#b3231b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Goggle Gem" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef0f1;
+        --surface: #ffffff;
+        --surface-2: #e3e7e9;
+        --ink: #191d20;
+        --ink-soft: #454d52;
+        --line: #c9cfd3;
+        --red: #b3231b;
+        --red-ink: #8f1a13;
+        --red-bg: #fbeae8;
+        --amber: #8a5a00;
+        --amber-bg: #fdf3da;
+        --green: #1d6b34;
+        --green-bg: #e4f3e8;
+        --steel: #33566b;
+        --focus: #0b5cad;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101315;
+          --surface: #1a1e21;
+          --surface-2: #242a2e;
+          --ink: #eceff1;
+          --ink-soft: #aeb8bd;
+          --line: #394147;
+          --red: #ff7a6e;
+          --red-ink: #ffb3ab;
+          --red-bg: #3d1a16;
+          --amber: #ffc95e;
+          --amber-bg: #3a2d0d;
+          --green: #6fd598;
+          --green-bg: #14301d;
+          --steel: #8fc3dd;
+          --focus: #7db9f0;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), textarea {
+        min-height: 2.75rem;
+      }
+      button, select, input, textarea { font: inherit; color: inherit; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+      .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem 3rem; }
+
+      /* ---------- masthead ---------- */
+      .masthead { padding: 1.1rem 0 0.4rem; }
+      .masthead h1 {
+        font-family: "Oswald", "Barlow", sans-serif;
+        font-size: 2rem; line-height: 1.05; margin: 0; letter-spacing: 0.01em;
+        text-transform: uppercase;
+      }
+      .masthead h1 .gem { color: var(--red); }
+      .masthead .tagline { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 1.02rem; }
+      .langbar { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+      .langbar button {
+        border: 2px solid var(--line); background: var(--surface); border-radius: 0.5rem;
+        padding: 0.45rem 1rem; font-weight: 700; cursor: pointer; min-height: 2.75rem;
+      }
+      .langbar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+      /* ---------- bike card ---------- */
+      .bike {
+        margin-top: 1rem; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 0.75rem; overflow: hidden;
+      }
+      .bike img { display: block; width: 100%; height: 15rem; object-fit: cover; object-position: 50% 62%; }
+      .bike .bike-body { padding: 1rem 1.1rem 1.1rem; }
+      .bike h2 { font-family: "Oswald", sans-serif; font-size: 1.35rem; margin: 0 0 0.2rem; text-transform: uppercase; }
+      .bike .sub { color: var(--ink-soft); margin: 0 0 0.8rem; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; margin: 0; }
+      .facts div { border-top: 2px solid var(--surface-2); padding-top: 0.4rem; }
+      .facts dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+      .facts dd { margin: 0.1rem 0 0; font-weight: 600; }
+      .unknown-chip {
+        display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+        background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber);
+        border-radius: 0.3rem; padding: 0.05rem 0.4rem; vertical-align: 0.12em;
+      }
+      .hardfact {
+        margin-top: 0.9rem; background: var(--red-bg); border: 1px solid var(--red);
+        border-radius: 0.5rem; padding: 0.7rem 0.85rem; color: var(--red-ink); font-weight: 600;
+      }
+
+      /* ---------- sections ---------- */
+      section.block {
+        margin-top: 1.4rem; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 0.75rem; padding: 1.1rem;
+      }
+      section.block > h2 {
+        font-family: "Oswald", sans-serif; font-size: 1.3rem; margin: 0 0 0.3rem;
+        text-transform: uppercase; letter-spacing: 0.01em;
+      }
+      section.block > .lede { color: var(--ink-soft); margin: 0 0 1rem; }
+      .stepnum {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 1.7rem; height: 1.7rem; border-radius: 50%;
+        background: var(--ink); color: var(--bg); font-family: "Oswald", sans-serif;
+        font-size: 0.95rem; margin-right: 0.45rem; vertical-align: -0.35rem;
+      }
+
+      /* safety flags */
+      .flaglist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+      .flaglist button {
+        width: 100%; text-align: left; display: flex; gap: 0.7rem; align-items: flex-start;
+        background: var(--surface); border: 2px solid var(--line); border-radius: 0.6rem;
+        padding: 0.7rem 0.85rem; cursor: pointer; font-weight: 600;
+      }
+      .flaglist button .box {
+        flex: 0 0 auto; width: 1.35rem; height: 1.35rem; margin-top: 0.1rem;
+        border: 2px solid var(--ink-soft); border-radius: 0.3rem; display: grid; place-items: center;
+        font-size: 1rem; line-height: 1; color: transparent;
+      }
+      .flaglist button[aria-pressed="true"] { border-color: var(--red); background: var(--red-bg); }
+      .flaglist button[aria-pressed="true"] .box { background: var(--red); border-color: var(--red); color: #fff; }
+      .flaglist button small { display: block; font-weight: 400; color: var(--ink-soft); }
+      .alertbox {
+        display: none; margin-top: 1rem; border: 3px solid var(--red); border-radius: 0.6rem;
+        background: var(--red-bg); color: var(--red-ink); padding: 0.9rem 1rem;
+      }
+      .alertbox.show { display: block; }
+      .alertbox h3 { margin: 0 0 0.3rem; font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 1.15rem; }
+      .alertbox p { margin: 0.3rem 0; }
+      .alertbox ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+
+      /* form */
+      .field { margin-bottom: 1rem; }
+      .field label, .field legend { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+      .field .hint { font-weight: 400; color: var(--ink-soft); font-size: 0.92rem; }
+      .field select, .field input[type="text"], .field textarea, .field input[type="number"] {
+        width: 100%; border: 2px solid var(--line); border-radius: 0.5rem;
+        background: var(--surface); padding: 0.55rem 0.7rem;
+      }
+      .field textarea { min-height: 4.2rem; resize: vertical; }
+      fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .chips button {
+        border: 2px solid var(--line); background: var(--surface); border-radius: 999px;
+        padding: 0.5rem 0.95rem; font-weight: 600; cursor: pointer; min-height: 2.75rem;
+      }
+      .chips button[aria-pressed="true"] { background: var(--steel); border-color: var(--steel); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chips button[aria-pressed="true"] { color: #0d1418; } }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+      @media (max-width: 30rem) { .grid2 { grid-template-columns: 1fr; } }
+      .primary {
+        width: 100%; background: var(--red); color: #fff; border: 0; border-radius: 0.6rem;
+        font-family: "Oswald", sans-serif; font-size: 1.15rem; letter-spacing: 0.03em;
+        text-transform: uppercase; padding: 0.85rem 1rem; cursor: pointer; min-height: 3.25rem;
+      }
+      .primary:active { filter: brightness(0.9); }
+      .secondary {
+        background: var(--surface); border: 2px solid var(--ink); border-radius: 0.6rem;
+        font-weight: 700; padding: 0.6rem 1rem; cursor: pointer;
+      }
+
+      /* diagnosis output */
+      #diagnosis { display: none; }
+      #diagnosis.show { display: block; }
+      .diag-head { border-left: 6px solid var(--steel); padding: 0.2rem 0 0.2rem 0.8rem; margin-bottom: 1rem; }
+      .diag-head h3 { margin: 0; font-size: 1.15rem; }
+      .diag-head p { margin: 0.2rem 0 0; color: var(--ink-soft); }
+      .cause {
+        border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.9rem 1rem; margin-bottom: 0.8rem;
+        background: var(--surface);
+      }
+      .cause h4 { margin: 0 0 0.4rem; font-size: 1.08rem; display: flex; gap: 0.6rem; align-items: baseline; }
+      .rank {
+        flex: 0 0 auto; font-family: "Oswald", sans-serif; background: var(--steel); color: #fff;
+        border-radius: 0.35rem; padding: 0.05rem 0.5rem; font-size: 0.95rem;
+      }
+      @media (prefers-color-scheme: dark) { .rank { color: #0d1418; } }
+      .cause dl { margin: 0; display: grid; gap: 0.45rem; }
+      .cause dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+      .cause dd { margin: 0; }
+      .cause ol, .cause ul { margin: 0.2rem 0 0; padding-left: 1.25rem; }
+      .tree {
+        background: var(--surface-2); border-radius: 0.5rem; padding: 0.7rem 0.9rem;
+        font-weight: 600; margin-bottom: 1rem;
+      }
+      .tree span { color: var(--ink-soft); font-weight: 400; }
+      .probox {
+        border: 2px solid var(--amber); background: var(--amber-bg); color: var(--ink);
+        border-radius: 0.6rem; padding: 0.8rem 1rem; margin-top: 0.8rem;
+      }
+      .probox strong { color: var(--amber); }
+      .donotride {
+        border: 3px solid var(--red); background: var(--red-bg); color: var(--red-ink);
+        border-radius: 0.6rem; padding: 0.85rem 1rem; margin-top: 0.8rem;
+      }
+      .donotride h4 { margin: 0 0 0.3rem; font-family: "Oswald", sans-serif; text-transform: uppercase; }
+      .donotride ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+
+      /* price audit */
+      .money-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+      @media (max-width: 30rem) { .money-grid { grid-template-columns: 1fr; } }
+      .audit-out { display: none; margin-top: 1rem; }
+      .audit-out.show { display: block; }
+      .audit-table { width: 100%; border-collapse: collapse; margin-bottom: 0.8rem; }
+      .audit-table th, .audit-table td { text-align: left; padding: 0.45rem 0.3rem; border-bottom: 1px solid var(--line); }
+      .audit-table td:last-child, .audit-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+      .audit-table tr.total td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 0; }
+      .verdict { border-radius: 0.6rem; padding: 0.85rem 1rem; font-weight: 600; }
+      .verdict.ok { background: var(--green-bg); border: 2px solid var(--green); }
+      .verdict.warn { background: var(--amber-bg); border: 2px solid var(--amber); }
+      .verdict.bad { background: var(--red-bg); border: 3px solid var(--red); color: var(--red-ink); }
+      .verdict h3 { margin: 0 0 0.3rem; font-family: "Oswald", sans-serif; text-transform: uppercase; }
+      .scriptbox {
+        margin-top: 0.9rem; background: var(--surface-2); border-radius: 0.6rem; padding: 0.9rem 1rem;
+      }
+      .scriptbox p { margin: 0 0 0.7rem; font-style: italic; }
+      .rules { margin: 0.8rem 0 0; padding-left: 1.2rem; }
+      .rules li { margin-bottom: 0.3rem; }
+
+      /* parts checker */
+      .checkrow {
+        display: grid; grid-template-columns: 1fr; gap: 0.4rem;
+        border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.8rem 0.9rem; margin-bottom: 0.6rem;
+      }
+      .checkrow .q { font-weight: 700; }
+      .checkrow .q small { display: block; font-weight: 400; color: var(--ink-soft); }
+      .seg { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+      .seg button {
+        flex: 1 1 30%; border: 2px solid var(--line); background: var(--surface); border-radius: 0.5rem;
+        padding: 0.5rem 0.4rem; font-weight: 600; cursor: pointer; min-height: 2.75rem;
+      }
+      .seg button[data-v="same"][aria-pressed="true"] { background: var(--green-bg); border-color: var(--green); }
+      .seg button[data-v="adapt"][aria-pressed="true"] { background: var(--amber-bg); border-color: var(--amber); }
+      .seg button[data-v="no"][aria-pressed="true"] { background: var(--red-bg); border-color: var(--red); }
+      .fitverdict { display: none; margin-top: 0.8rem; }
+      .fitverdict.show { display: block; }
+
+      /* install section */
+      .osgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+      @media (max-width: 34rem) { .osgrid { grid-template-columns: 1fr; } }
+      .osbox { border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.9rem 1rem; }
+      .osbox h3 { margin: 0 0 0.5rem; font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: 1.05rem; }
+      .osbox ol { margin: 0; padding-left: 1.25rem; }
+      .osbox li { margin-bottom: 0.35rem; }
+      #install-btn { display: none; margin-top: 0.4rem; }
+      #install-btn.show { display: block; }
+
+      footer { margin-top: 2rem; color: var(--ink-soft); font-size: 0.92rem; }
+      footer p { margin: 0.4rem 0; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <h1>The Goggle <span class="gem">Gem</span></h1>
+        <p class="tagline" data-i18n="tagline">Mecánico de confianza para tu Empire Keeway Arsen II 150 — diagnóstico paso a paso, sin inventos y sin estafas. Venezuela.</p>
+        <div class="langbar" role="group" aria-label="Language / Idioma">
+          <button type="button" id="lang-es" aria-pressed="true">Español</button>
+          <button type="button" id="lang-en" aria-pressed="false">English</button>
+        </div>
+      </header>
+
+      <article class="bike" aria-labelledby="bike-name">
+        <img src="assets/bike.jpg" alt="Empire Keeway Arsen II 150 roja estacionada en la calle de noche / Red Empire Keeway Arsen II 150 parked on the street at night" />
+        <div class="bike-body">
+          <h2 id="bike-name">Empire Keeway Arsen II 150</h2>
+          <p class="sub" data-i18n="bikeSub">Identificada en tus fotos: tanque y tapas laterales «Arsen», disco delantero, motor monocilíndrico enfriado por aire.</p>
+          <dl class="facts">
+            <div>
+              <dt data-i18n="fBase">Base del motor</dt>
+              <dd data-i18n="fBaseV">Familia Suzuki GN125</dd>
+            </div>
+            <div>
+              <dt data-i18n="fDist">Distribución</dt>
+              <dd data-i18n="fDistV">Árbol de levas en culata (OHC) con cadena de distribución</dd>
+            </div>
+            <div>
+              <dt data-i18n="fPush">Varillas (pushrods)</dt>
+              <dd data-i18n="fPushV">NO tiene. Nunca aceptes un «ajuste de varillas» para esta moto.</dd>
+            </div>
+            <div>
+              <dt data-i18n="fSpecs">Torques, holguras, colores de cables, números de parte</dt>
+              <dd><span class="unknown-chip">UNKNOWN</span> <span data-i18n="fSpecsV">— verificar en el manual del propietario o en un concesionario Empire Keeway / Suzuki antes de trabajar.</span></dd>
+            </div>
+          </dl>
+          <p class="hardfact" data-i18n="hardfact">Regla de la casa: si alguien te cobra por «ajustar las varillas» de esta moto, te está cobrando por un trabajo que no existe. Esta moto usa cadena de distribución y árbol de levas en la culata.</p>
+        </div>
+      </article>
+
+      <!-- STEP 1: SAFETY -->
+      <section class="block" aria-labelledby="h-safety">
+        <h2 id="h-safety"><span class="stepnum">1</span><span data-i18n="safetyH">Primero: seguridad</span></h2>
+        <p class="lede" data-i18n="safetyLede">Marca todo lo que aplique hoy. Las fallas de seguridad van primero que cualquier falla de comodidad — siempre.</p>
+        <ul class="flaglist" id="flaglist"></ul>
+        <div class="alertbox" id="safety-alert" role="alert">
+          <h3 data-i18n="noRideH">No la ruedes</h3>
+          <p data-i18n="noRideP">Marcaste una o más fallas críticas de seguridad. Rueda solo lo indispensable para llegar a un sitio seguro, o mejor: no la muevas.</p>
+          <ul id="safety-alert-list"></ul>
+          <p data-i18n="noRideP2">Llama a un mecánico de confianza o pide una grúa / un favor para trasladarla. Ningún diagnóstico de esta app vale más que tu pellejo.</p>
+        </div>
+      </section>
+
+      <!-- STEP 2: DIAGNOSIS -->
+      <section class="block" aria-labelledby="h-diag">
+        <h2 id="h-diag"><span class="stepnum">2</span><span data-i18n="diagH">Diagnóstico guiado</span></h2>
+        <p class="lede" data-i18n="diagLede">Responde como en el taller: qué hace, cuándo lo hace y qué pasó antes. Con eso armo el árbol de decisión.</p>
+        <form id="diag-form">
+          <div class="field">
+            <label for="symptom" data-i18n="qSymptom">¿Cuál es el problema principal?</label>
+            <select id="symptom" required>
+              <option value="" data-i18n="qPick">— Elige el síntoma —</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="detail" data-i18n="qDetail">Describe el síntoma exacto</label>
+            <span class="hint" data-i18n="qDetailHint">Ej.: «un traqueteo metálico del lado derecho del motor», «gira el arranque pero no enciende».</span>
+            <textarea id="detail" data-i18n-ph="qDetailPh" placeholder="Escríbelo con tus palabras…"></textarea>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="when" data-i18n="qWhen">¿Cuándo pasa?</label>
+              <select id="when">
+                <option value="start" data-i18n="wStart">Al intentar encender</option>
+                <option value="idle" data-i18n="wIdle">En mínimo / ralentí</option>
+                <option value="accel" data-i18n="wAccel">Al acelerar</option>
+                <option value="cruise" data-i18n="wCruise">A velocidad constante</option>
+                <option value="braking" data-i18n="wBraking">Al frenar</option>
+                <option value="always" data-i18n="wAlways">Todo el tiempo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="temp" data-i18n="qTemp">Temperatura del motor</label>
+              <select id="temp">
+                <option value="cold" data-i18n="tCold">Frío (recién encendida)</option>
+                <option value="warm" data-i18n="tWarm">Tibio</option>
+                <option value="hot" data-i18n="tHot">Caliente (después de rodar)</option>
+                <option value="any" data-i18n="tAny">Da igual / no sé</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="rpm" data-i18n="qRpm">Velocidad / RPM</label>
+              <select id="rpm">
+                <option value="stopped" data-i18n="rStopped">Parada / sin rodar</option>
+                <option value="low" data-i18n="rLow">Bajas (ciudad, suave)</option>
+                <option value="mid" data-i18n="rMid">Medias</option>
+                <option value="high" data-i18n="rHigh">Altas (a fondo)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="recent" data-i18n="qRecent">Trabajo reciente</label>
+              <select id="recent">
+                <option value="none" data-i18n="rcNone">Ninguno</option>
+                <option value="oil" data-i18n="rcOil">Cambio de aceite</option>
+                <option value="carb" data-i18n="rcCarb">Carburador / gasolina</option>
+                <option value="elec" data-i18n="rcElec">Batería / eléctrico</option>
+                <option value="engine" data-i18n="rcEngine">Motor abierto (culata, cadena, válvulas)</option>
+                <option value="chain" data-i18n="rcChain">Cadena de arrastre / piñones</option>
+                <option value="crash" data-i18n="rcCrash">Caída o golpe</option>
+                <option value="other" data-i18n="rcOther">Otro trabajo</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend data-i18n="qWarn">Señales de alerta presentes</legend>
+            <div class="chips" id="warn-chips"></div>
+          </fieldset>
+          <button class="primary" type="submit" data-i18n="analyze">Analizar el problema</button>
+        </form>
+
+        <div id="diagnosis" aria-live="polite"></div>
+      </section>
+
+      <!-- STEP 3: PRICE AUDIT -->
+      <section class="block" aria-labelledby="h-audit">
+        <h2 id="h-audit"><span class="stepnum">3</span><span data-i18n="auditH">Auditoría de precio (anti-estafa)</span></h2>
+        <p class="lede" data-i18n="auditLede">Pega la cotización tal como te la dieron, separada por renglones. Solo comparo contra una base documentada: otra cotización con fecha, una factura o un tabulador que tú traigas.</p>
+        <form id="audit-form">
+          <div class="money-grid">
+            <div class="field"><label for="a-parts" data-i18n="aParts">Repuestos</label><input type="number" id="a-parts" min="0" step="0.01" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="a-labor" data-i18n="aLabor">Mano de obra</label><input type="number" id="a-labor" min="0" step="0.01" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="a-cons" data-i18n="aCons">Consumibles (aceite, grasa, limpieza)</label><input type="number" id="a-cons" min="0" step="0.01" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="a-diag" data-i18n="aDiag">Diagnóstico</label><input type="number" id="a-diag" min="0" step="0.01" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="a-extras" data-i18n="aExtras">Extras / otros cargos</label><input type="number" id="a-extras" min="0" step="0.01" inputmode="decimal" placeholder="0" /></div>
+            <div class="field"><label for="a-base" data-i18n="aBase">Base documentada (otra cotización comparable)</label><input type="number" id="a-base" min="0" step="0.01" inputmode="decimal" placeholder="0" /></div>
+          </div>
+          <div class="field">
+            <label for="a-currency" data-i18n="aCur">Moneda</label>
+            <select id="a-currency">
+              <option value="USD">USD ($)</option>
+              <option value="VES">VES (Bs.)</option>
+            </select>
+          </div>
+          <button class="primary" type="submit" data-i18n="auditBtn">Auditar cotización</button>
+        </form>
+        <div class="audit-out" id="audit-out" aria-live="polite"></div>
+        <ul class="rules">
+          <li data-i18n="rule1">Exige siempre: repuestos viejos devueltos en una bolsa y factura final detallada por renglón.</li>
+          <li data-i18n="rule2">Sin base documentada no hay veredicto: pide 2 o 3 cotizaciones comparables (mismo trabajo, mismos repuestos) antes de juzgar un precio.</li>
+          <li data-i18n="rule3">Si una cotización documentada supera la base en más de 30%: «Alerta: Sobreprecio Detectado».</li>
+        </ul>
+      </section>
+
+      <!-- STEP 4: PARTS -->
+      <section class="block" aria-labelledby="h-parts">
+        <h2 id="h-parts"><span class="stepnum">4</span><span data-i18n="partsH">¿Sirve este repuesto?</span></h2>
+        <p class="lede" data-i18n="partsLede">Los repuestos genéricos o de la familia Suzuki GN125 pueden servir — pero jamás por la pura apariencia. Compara la pieza vieja con la nueva, medida por medida, y marca cada punto.</p>
+        <div class="field">
+          <label for="part-name" data-i18n="pName">Repuesto que quieres montar</label>
+          <input type="text" id="part-name" data-i18n-ph="pNamePh" placeholder="Ej.: tensor de cadena de distribución genérico" />
+        </div>
+        <div id="part-checks"></div>
+        <div class="fitverdict" id="fit-verdict" aria-live="polite"></div>
+        <p class="hint" data-i18n="partsNote" style="color:var(--ink-soft)">En piezas de seguridad (frenos, dirección, llantas) no se adapta nada: o es la pieza correcta y exacta, o no se monta.</p>
+      </section>
+
+      <!-- STEP 5: INSTALL -->
+      <section class="block" aria-labelledby="h-install">
+        <h2 id="h-install"><span class="stepnum">5</span><span data-i18n="instH">Instala la app en tu teléfono</span></h2>
+        <p class="lede" data-i18n="instLede">Es gratis y liviana. Guárdala en tu pantalla de inicio y tendrás el diagnóstico, la auditoría de precios y la guía de repuestos a la mano cuando la necesites, incluso con mala señal.</p>
+        <button class="primary" type="button" id="install-btn" data-i18n="instBtn">Instalar Goggle Gem</button>
+        <div class="osgrid">
+          <div class="osbox">
+            <h3 data-i18n="iosH">iPhone (Safari)</h3>
+            <ol>
+              <li data-i18n="ios1">Abre este enlace en Safari.</li>
+              <li data-i18n="ios2">Toca el botón Compartir (el cuadro con la flecha hacia arriba).</li>
+              <li data-i18n="ios3">Baja y toca «Añadir a pantalla de inicio».</li>
+              <li data-i18n="ios4">Toca «Añadir». La app queda como un ícono más en tu pantalla.</li>
+            </ol>
+          </div>
+          <div class="osbox">
+            <h3 data-i18n="andH">Android (Chrome)</h3>
+            <ol>
+              <li data-i18n="and1">Abre este enlace en Chrome.</li>
+              <li data-i18n="and2">Toca el menú ⋮ de la esquina superior derecha.</li>
+              <li data-i18n="and3">Toca «Instalar app» o «Añadir a pantalla de inicio».</li>
+              <li data-i18n="and4">Confirma con «Instalar». La app queda en tu pantalla y en tu lista de apps.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="hint" data-i18n="instNote" style="color:var(--ink-soft);margin-top:1rem">Sin descargas pesadas ni tiendas de aplicaciones: se instala directo desde el navegador. Todo el contenido del diagnóstico vive dentro de la app.</p>
+      </section>
+
+      <footer>
+        <p data-i18n="foot1">The Goggle Gem trabaja con lo verificable: observación → causa probable → prueba que confirma → reparación → re-prueba. Lo que no está verificado se marca UNKNOWN, nunca se inventa.</p>
+        <p data-i18n="foot2">Si la reparación necesita herramientas especiales, trabajo estructural, o crea un riesgo serio de seguridad, la recomendación es un profesional. Esta guía no sustituye a un mecánico que vea la moto en persona.</p>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      /* =============== i18n =============== */
+      var LANG = "es";
+      var I18N = {
+        es: {
+          tagline: "Mecánico de confianza para tu Empire Keeway Arsen II 150 — diagnóstico paso a paso, sin inventos y sin estafas. Venezuela.",
+          bikeSub: "Identificada en tus fotos: tanque y tapas laterales «Arsen», disco delantero, motor monocilíndrico enfriado por aire.",
+          fBase: "Base del motor", fBaseV: "Familia Suzuki GN125",
+          fDist: "Distribución", fDistV: "Árbol de levas en culata (OHC) con cadena de distribución",
+          fPush: "Varillas (pushrods)", fPushV: "NO tiene. Nunca aceptes un «ajuste de varillas» para esta moto.",
+          fSpecs: "Torques, holguras, colores de cables, números de parte",
+          fSpecsV: "— verificar en el manual del propietario o en un concesionario Empire Keeway / Suzuki antes de trabajar.",
+          hardfact: "Regla de la casa: si alguien te cobra por «ajustar las varillas» de esta moto, te está cobrando por un trabajo que no existe. Esta moto usa cadena de distribución y árbol de levas en la culata.",
+          safetyH: "Primero: seguridad",
+          safetyLede: "Marca todo lo que aplique hoy. Las fallas de seguridad van primero que cualquier falla de comodidad — siempre.",
+          noRideH: "No la ruedes",
+          noRideP: "Marcaste una o más fallas críticas de seguridad. Rueda solo lo indispensable para llegar a un sitio seguro, o mejor: no la muevas.",
+          noRideP2: "Llama a un mecánico de confianza o pide una grúa / un favor para trasladarla. Ningún diagnóstico de esta app vale más que tu pellejo.",
+          diagH: "Diagnóstico guiado",
+          diagLede: "Responde como en el taller: qué hace, cuándo lo hace y qué pasó antes. Con eso armo el árbol de decisión.",
+          qSymptom: "¿Cuál es el problema principal?", qPick: "— Elige el síntoma —",
+          qDetail: "Describe el síntoma exacto",
+          qDetailHint: "Ej.: «un traqueteo metálico del lado derecho del motor», «gira el arranque pero no enciende».",
+          qDetailPh: "Escríbelo con tus palabras…",
+          qWhen: "¿Cuándo pasa?",
+          wStart: "Al intentar encender", wIdle: "En mínimo / ralentí", wAccel: "Al acelerar",
+          wCruise: "A velocidad constante", wBraking: "Al frenar", wAlways: "Todo el tiempo",
+          qTemp: "Temperatura del motor",
+          tCold: "Frío (recién encendida)", tWarm: "Tibio", tHot: "Caliente (después de rodar)", tAny: "Da igual / no sé",
+          qRpm: "Velocidad / RPM",
+          rStopped: "Parada / sin rodar", rLow: "Bajas (ciudad, suave)", rMid: "Medias", rHigh: "Altas (a fondo)",
+          qRecent: "Trabajo reciente",
+          rcNone: "Ninguno", rcOil: "Cambio de aceite", rcCarb: "Carburador / gasolina",
+          rcElec: "Batería / eléctrico", rcEngine: "Motor abierto (culata, cadena, válvulas)",
+          rcChain: "Cadena de arrastre / piñones", rcCrash: "Caída o golpe", rcOther: "Otro trabajo",
+          qWarn: "Señales de alerta presentes",
+          analyze: "Analizar el problema",
+          auditH: "Auditoría de precio (anti-estafa)",
+          auditLede: "Pega la cotización tal como te la dieron, separada por renglones. Solo comparo contra una base documentada: otra cotización con fecha, una factura o un tabulador que tú traigas.",
+          aParts: "Repuestos", aLabor: "Mano de obra", aCons: "Consumibles (aceite, grasa, limpieza)",
+          aDiag: "Diagnóstico", aExtras: "Extras / otros cargos",
+          aBase: "Base documentada (otra cotización comparable)",
+          aCur: "Moneda", auditBtn: "Auditar cotización",
+          rule1: "Exige siempre: repuestos viejos devueltos en una bolsa y factura final detallada por renglón.",
+          rule2: "Sin base documentada no hay veredicto: pide 2 o 3 cotizaciones comparables (mismo trabajo, mismos repuestos) antes de juzgar un precio.",
+          rule3: "Si una cotización documentada supera la base en más de 30%: «Alerta: Sobreprecio Detectado».",
+          partsH: "¿Sirve este repuesto?",
+          partsLede: "Los repuestos genéricos o de la familia Suzuki GN125 pueden servir — pero jamás por la pura apariencia. Compara la pieza vieja con la nueva, medida por medida, y marca cada punto.",
+          pName: "Repuesto que quieres montar", pNamePh: "Ej.: tensor de cadena de distribución genérico",
+          partsNote: "En piezas de seguridad (frenos, dirección, llantas) no se adapta nada: o es la pieza correcta y exacta, o no se monta.",
+          instH: "Instala la app en tu teléfono",
+          instLede: "Es gratis y liviana. Guárdala en tu pantalla de inicio y tendrás el diagnóstico, la auditoría de precios y la guía de repuestos a la mano cuando la necesites, incluso con mala señal.",
+          instBtn: "Instalar Goggle Gem",
+          iosH: "iPhone (Safari)",
+          ios1: "Abre este enlace en Safari.",
+          ios2: "Toca el botón Compartir (el cuadro con la flecha hacia arriba).",
+          ios3: "Baja y toca «Añadir a pantalla de inicio».",
+          ios4: "Toca «Añadir». La app queda como un ícono más en tu pantalla.",
+          andH: "Android (Chrome)",
+          and1: "Abre este enlace en Chrome.",
+          and2: "Toca el menú ⋮ de la esquina superior derecha.",
+          and3: "Toca «Instalar app» o «Añadir a pantalla de inicio».",
+          and4: "Confirma con «Instalar». La app queda en tu pantalla y en tu lista de apps.",
+          instNote: "Sin descargas pesadas ni tiendas de aplicaciones: se instala directo desde el navegador. Todo el contenido del diagnóstico vive dentro de la app.",
+          foot1: "The Goggle Gem trabaja con lo verificable: observación → causa probable → prueba que confirma → reparación → re-prueba. Lo que no está verificado se marca UNKNOWN, nunca se inventa.",
+          foot2: "Si la reparación necesita herramientas especiales, trabajo estructural, o crea un riesgo serio de seguridad, la recomendación es un profesional. Esta guía no sustituye a un mecánico que vea la moto en persona."
+        },
+        en: {
+          tagline: "Trusted workshop advisor for your Empire Keeway Arsen II 150 — step-by-step diagnosis, no invented specs, no scams. Venezuela.",
+          bikeSub: "Identified from your photos: “Arsen” tank and side panels, front disc brake, air-cooled single-cylinder engine.",
+          fBase: "Engine base", fBaseV: "Suzuki GN125 family",
+          fDist: "Valve train", fDistV: "Overhead cam (OHC) with timing chain",
+          fPush: "Pushrods", fPushV: "It has NONE. Never accept a “pushrod adjustment” charge for this bike.",
+          fSpecs: "Torque values, clearances, wire colors, part numbers",
+          fSpecsV: "— verify in the owner's manual or at an Empire Keeway / Suzuki dealer before doing the work.",
+          hardfact: "House rule: if anyone charges you to “adjust the pushrods” on this bike, they are charging for a job that does not exist. This engine uses a timing chain and an overhead cam.",
+          safetyH: "Safety first",
+          safetyLede: "Tick everything that applies today. Safety-critical faults always come before convenience faults — always.",
+          noRideH: "Do not ride it",
+          noRideP: "You marked one or more safety-critical faults. Ride only as far as the nearest safe place — or better, don't move it at all.",
+          noRideP2: "Call a trusted mechanic or arrange a tow / a favor to move it. No diagnosis in this app is worth more than your skin.",
+          diagH: "Guided diagnosis",
+          diagLede: "Answer like you're at the workshop: what it does, when it does it, and what happened before. From that I build the decision tree.",
+          qSymptom: "What is the main problem?", qPick: "— Pick the symptom —",
+          qDetail: "Describe the exact symptom",
+          qDetailHint: "E.g. “a metallic rattle from the right side of the engine”, “the starter turns but it won't fire”.",
+          qDetailPh: "Write it in your own words…",
+          qWhen: "When does it happen?",
+          wStart: "When trying to start", wIdle: "At idle", wAccel: "When accelerating",
+          wCruise: "At steady speed", wBraking: "When braking", wAlways: "All the time",
+          qTemp: "Engine temperature",
+          tCold: "Cold (just started)", tWarm: "Warm", tHot: "Hot (after riding)", tAny: "Same either way / don't know",
+          qRpm: "Speed / RPM",
+          rStopped: "Stopped / not moving", rLow: "Low (easy city riding)", rMid: "Mid-range", rHigh: "High (full throttle)",
+          qRecent: "Recent work",
+          rcNone: "None", rcOil: "Oil change", rcCarb: "Carburetor / fuel",
+          rcElec: "Battery / electrical", rcEngine: "Engine opened (head, chain, valves)",
+          rcChain: "Drive chain / sprockets", rcCrash: "Drop or impact", rcOther: "Other work",
+          qWarn: "Warning signs present",
+          analyze: "Analyze the problem",
+          auditH: "Price audit (anti-scam)",
+          auditLede: "Enter the quote exactly as given, split by line item. I only compare against a documented baseline: another dated quote, a receipt, or a price tabulator you supply.",
+          aParts: "Parts", aLabor: "Labor", aCons: "Consumables (oil, grease, cleaning)",
+          aDiag: "Diagnostics", aExtras: "Extras / other charges",
+          aBase: "Documented baseline (another comparable quote)",
+          aCur: "Currency", auditBtn: "Audit this quote",
+          rule1: "Always require: old parts returned in a bag, and a final bill itemized line by line.",
+          rule2: "No documented baseline, no verdict: collect 2 or 3 comparable quotes (same job, same parts) before judging a price.",
+          rule3: "If a documented quote is more than 30% above the baseline: “Alert: Overpricing Detected”.",
+          partsH: "Will this part fit?",
+          partsLede: "Generic or Suzuki GN125-family parts can work — but never from appearance alone. Compare old part to new part, measurement by measurement, and mark each point.",
+          pName: "Part you want to fit", pNamePh: "E.g. generic timing-chain tensioner",
+          partsNote: "On safety parts (brakes, steering, tires) nothing gets adapted: either it is the correct, exact part, or it does not go on.",
+          instH: "Install the app on your phone",
+          instLede: "It's free and lightweight. Save it to your home screen and you'll have the diagnosis, the price audit, and the parts guide at hand when you need them, even with a weak signal.",
+          instBtn: "Install Goggle Gem",
+          iosH: "iPhone (Safari)",
+          ios1: "Open this link in Safari.",
+          ios2: "Tap the Share button (the square with the arrow pointing up).",
+          ios3: "Scroll down and tap “Add to Home Screen”.",
+          ios4: "Tap “Add”. The app now sits on your home screen like any other app.",
+          andH: "Android (Chrome)",
+          and1: "Open this link in Chrome.",
+          and2: "Tap the ⋮ menu in the top-right corner.",
+          and3: "Tap “Install app” or “Add to Home Screen”.",
+          and4: "Confirm with “Install”. The app lands on your home screen and in your app list.",
+          instNote: "No heavy downloads and no app stores: it installs straight from the browser. All of the diagnostic content lives inside the app itself.",
+          foot1: "The Goggle Gem works only with what can be verified: observation → likely cause → confirming test → repair → retest. Anything unverified is labeled UNKNOWN, never invented.",
+          foot2: "If a repair needs specialized tools, structural work, or creates a serious safety risk, the recommendation is a professional. This guide does not replace a mechanic who can see the bike in person."
+        }
+      };
+      function t(k) { return (I18N[LANG] && I18N[LANG][k]) || I18N.es[k] || k; }
+      function applyLang() {
+        document.documentElement.lang = LANG;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+        var ph = document.querySelectorAll("[data-i18n-ph]");
+        for (var j = 0; j < ph.length; j++) ph[j].setAttribute("placeholder", t(ph[j].getAttribute("data-i18n-ph")));
+        document.getElementById("lang-es").setAttribute("aria-pressed", LANG === "es" ? "true" : "false");
+        document.getElementById("lang-en").setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+        buildFlags(); buildSymptomOptions(); buildWarnChips(); buildPartChecks();
+        renderSafetyAlert(); renderDiagnosis(); renderFitVerdict(); renderAudit();
+      }
+
+      /* =============== helpers =============== */
+      function B(es, en) { return { es: es, en: en }; }
+      function L(pair) { return pair[LANG] || pair.es; }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* =============== STEP 1: safety flags =============== */
+      var FLAGS = [
+        { id: "brakes",
+          label: B("Los frenos no agarran, están esponjosos o la palanca/manilla llega al fondo", "The brakes don't bite, feel spongy, or the lever pulls all the way in"),
+          sub: B("Falla crítica: frenos", "Critical fault: brakes"),
+          action: B("Sin frenos no se rueda. Revisa nivel de líquido, pastillas y mangueras con un mecánico antes de moverla.", "No riding without brakes. Have a mechanic check fluid level, pads, and hoses before moving it.") },
+        { id: "steering",
+          label: B("La dirección está floja, dura, con juego, o la moto se va de lado sola", "The steering is loose, stiff, has play, or the bike pulls to one side"),
+          sub: B("Falla crítica: dirección", "Critical fault: steering"),
+          action: B("Dirección mala = caída segura. No la ruedes; revisión de rodamientos de dirección, barras y rin con un profesional.", "Bad steering means a crash. Do not ride; have a professional check the steering bearings, forks, and wheel.") },
+        { id: "tires",
+          label: B("Llanta pinchada, rajada, con un chichón (bola) o sin dibujo", "A tire is flat, cracked, bulging, or bald"),
+          sub: B("Falla crítica: llantas", "Critical fault: tires"),
+          action: B("Una llanta así puede reventar. Repárala o cámbiala antes de rodar; nada de «llegar así mismo».", "A tire like that can blow out. Repair or replace it before riding — no “I'll just limp there”.") },
+        { id: "fuelleak",
+          label: B("Huele fuerte a gasolina o hay goteo de gasolina", "Strong fuel smell or fuel is dripping"),
+          sub: B("Falla crítica: fuga de combustible", "Critical fault: fuel leak"),
+          action: B("Gasolina goteando sobre un motor caliente es incendio. Cierra la llave de paso, aléjala de chispas y no intentes encenderla.", "Fuel dripping on a hot engine is a fire. Close the petcock, keep it away from sparks, and do not try to start it.") },
+        { id: "oilpress",
+          label: B("Testigo de aceite encendido, nivel de aceite muy bajo o fuga grande de aceite", "Oil warning light on, oil level very low, or a major oil leak"),
+          sub: B("Falla crítica: lubricación", "Critical fault: lubrication"),
+          action: B("Sin aceite el motor se tranca en minutos. Apágala, no la enciendas «para probar», y revisa nivel y fuga primero.", "Without oil the engine seizes in minutes. Switch it off, don't start it “just to test”, and check level and leaks first.") },
+        { id: "elecsmoke",
+          label: B("Humo, chispas u olor a cable quemado en la parte eléctrica", "Smoke, sparks, or burnt-wire smell from the electrics"),
+          sub: B("Falla crítica: riesgo eléctrico / incendio", "Critical fault: electrical / fire risk"),
+          action: B("Desconecta la batería si puedes hacerlo sin quemarte. Nada de rodarla con cables humeando.", "Disconnect the battery if you can do it without burning yourself. Never ride with smoking wires.") },
+        { id: "drivechain",
+          label: B("La cadena de arrastre está rota, salida o colgando", "The drive chain is broken, off, or hanging"),
+          sub: B("Falla crítica: transmisión", "Critical fault: final drive"),
+          action: B("Una cadena suelta puede trabar la rueda trasera. Empújala, no la ruedes con la cadena colgando.", "A loose chain can lock the rear wheel. Push the bike; don't ride with the chain hanging.") },
+        { id: "throttle",
+          label: B("El acelerador se queda pegado o no regresa solo", "The throttle sticks or doesn't snap back on its own"),
+          sub: B("Falla crítica: acelerador", "Critical fault: throttle"),
+          action: B("Acelerador pegado es de lo más peligroso que hay. No la ruedes hasta que la guaya y el carburador queden libres.", "A sticking throttle is one of the most dangerous faults there is. Do not ride until the cable and carb are free.") }
+      ];
+      var flagState = {};
+      function buildFlags() {
+        var ul = document.getElementById("flaglist");
+        var html = "";
+        for (var i = 0; i < FLAGS.length; i++) {
+          var f = FLAGS[i];
+          html += '<li><button type="button" data-flag="' + f.id + '" aria-pressed="' + (flagState[f.id] ? "true" : "false") + '">' +
+            '<span class="box" aria-hidden="true">✓</span><span>' + esc(L(f.label)) + "<small>" + esc(L(f.sub)) + "</small></span></button></li>";
+        }
+        ul.innerHTML = html;
+        var btns = ul.querySelectorAll("button[data-flag]");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener("click", function () {
+            var id = this.getAttribute("data-flag");
+            flagState[id] = !flagState[id];
+            this.setAttribute("aria-pressed", flagState[id] ? "true" : "false");
+            renderSafetyAlert();
+          });
+        }
+      }
+      function renderSafetyAlert() {
+        var box = document.getElementById("safety-alert");
+        var list = document.getElementById("safety-alert-list");
+        var active = FLAGS.filter(function (f) { return flagState[f.id]; });
+        if (!active.length) { box.classList.remove("show"); list.innerHTML = ""; return; }
+        var html = "";
+        for (var i = 0; i < active.length; i++) html += "<li>" + esc(L(active[i].action)) + "</li>";
+        list.innerHTML = html;
+        box.classList.add("show");
+      }
+
+      /* =============== diagnosis form data =============== */
+      var WARN = [
+        { id: "oillight", label: B("Testigo de aceite", "Oil warning light") },
+        { id: "smoke", label: B("Humo visible", "Visible smoke") },
+        { id: "fuel", label: B("Olor a gasolina", "Fuel smell") },
+        { id: "leak", label: B("Fuga / mancha de líquido", "Leak / fluid stain") },
+        { id: "metal", label: B("Ruido metálico fuerte", "Loud metallic noise") },
+        { id: "heat", label: B("Se recalienta mucho", "Runs very hot") },
+        { id: "vib", label: B("Vibración fuerte", "Strong vibration") }
+      ];
+      var warnState = {};
+      function buildWarnChips() {
+        var box = document.getElementById("warn-chips");
+        var html = "";
+        for (var i = 0; i < WARN.length; i++) {
+          html += '<button type="button" data-warn="' + WARN[i].id + '" aria-pressed="' + (warnState[WARN[i].id] ? "true" : "false") + '">' + esc(L(WARN[i].label)) + "</button>";
+        }
+        box.innerHTML = html;
+        var btns = box.querySelectorAll("button[data-warn]");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener("click", function () {
+            var id = this.getAttribute("data-warn");
+            warnState[id] = !warnState[id];
+            this.setAttribute("aria-pressed", warnState[id] ? "true" : "false");
+          });
+        }
+      }
+
+      var SYMPTOMS = [
+        { id: "nostart", label: B("No enciende / no arranca", "Won't start") },
+        { id: "rattle", label: B("Traqueteo o cascabeleo en el motor", "Rattling / ticking from the engine") },
+        { id: "stall", label: B("Se apaga sola", "Stalls / cuts out") },
+        { id: "power", label: B("Perdió fuerza / no desarrolla", "Lost power / won't pull") },
+        { id: "smokeex", label: B("Humo por el escape", "Exhaust smoke") },
+        { id: "electric", label: B("Se descarga la batería / falla eléctrica", "Battery drains / electrical fault") },
+        { id: "brakesym", label: B("Frenos débiles o con ruido", "Weak or noisy brakes") },
+        { id: "vibsym", label: B("Vibración o dirección rara", "Vibration or strange steering") },
+        { id: "leak", label: B("Fuga de gasolina o de aceite", "Fuel or oil leak") }
+      ];
+      function buildSymptomOptions() {
+        var sel = document.getElementById("symptom");
+        var current = sel.value;
+        var html = '<option value="">' + esc(t("qPick")) + "</option>";
+        for (var i = 0; i < SYMPTOMS.length; i++) {
+          html += '<option value="' + SYMPTOMS[i].id + '">' + esc(L(SYMPTOMS[i].label)) + "</option>";
+        }
+        sel.innerHTML = html;
+        if (current) sel.value = current;
+      }
+      /* =============== knowledge base =============== */
+      /* Cause fields: name, test, tools, confirm (result that confirms/eliminates),
+         fix steps, retest, parts note, pro (when a professional is required). */
+      var KB = {
+        nostart: {
+          safety: false,
+          causes: [
+            { name: B("Batería débil o bornes sulfatados/flojos", "Weak battery or corroded/loose terminals"),
+              test: B("Escucha el arranque: si gira lento, hace «clic-clic» o las luces se apagan al dar arranque, es eléctrico. Mide el voltaje de la batería en reposo con multímetro.", "Listen to the starter: slow cranking, clicking, or lights dying when you hit the starter means electrical. Measure resting battery voltage with a multimeter."),
+              tools: B("Multímetro; destornillador; cepillo o lija fina para bornes", "Multimeter; screwdriver; small brush or fine sandpaper for terminals"),
+              confirm: B("Voltaje en reposo por debajo de lo que marca el fabricante de la batería (valor exacto: UNKNOWN — ver la etiqueta de la batería) o caída fuerte al dar arranque = batería o conexión mala. Si con batería cargada gira normal, la causa era esa.", "Resting voltage below the battery maker's spec (exact value: UNKNOWN — see the battery label) or a big drop while cranking = battery or bad connection. If it cranks normally with a charged battery, that was it."),
+              fix: [B("Limpia y aprieta los bornes; revisa el cable de tierra al motor.", "Clean and tighten the terminals; check the ground cable to the engine."),
+                    B("Carga la batería o cámbiala si no retiene carga.", "Charge the battery, or replace it if it won't hold a charge."),
+                    B("Revisa el fusible principal y el botón de arranque.", "Check the main fuse and the starter button.")],
+              retest: B("Da arranque 3 veces seguidas: debe girar con la misma fuerza y encender.", "Crank it 3 times in a row: it should turn with the same strength and start."),
+              parts: B("Batería: compara tamaño, posición de bornes y capacidad con la vieja antes de comprar. No prometas compatibilidad por la foto.", "Battery: compare size, terminal position, and capacity with the old one before buying. Never promise fitment from a photo.") },
+            { name: B("No hay chispa (bujía, capuchón, bobina o CDI)", "No spark (plug, cap, coil, or CDI)"),
+              test: B("Saca la bujía, conéctala al capuchón, apoya la rosca contra el motor y da arranque: debes ver una chispa azul y escuchar el chasquido.", "Remove the plug, reconnect the cap, hold the threads against the engine, and crank: you should see a blue spark and hear it snap."),
+              tools: B("Llave de bujía; bujía de prueba que sepas que sirve", "Plug wrench; a known-good test plug"),
+              confirm: B("Sin chispa con una bujía buena = el problema está en capuchón, bobina, CDI o el interruptor de corte (kill switch). Con chispa buena, descarta lo eléctrico de encendido y pasa a gasolina.", "No spark with a good plug = the fault is in the cap, coil, CDI, or the kill switch. A strong spark eliminates ignition — move on to fuel."),
+              fix: [B("Revisa que el botón de corte (kill switch) esté en RUN y el interruptor de la pata no esté cortando.", "Check the kill switch is on RUN and the sidestand switch isn't cutting ignition."),
+                    B("Cambia la bujía si está negra, mojada o con el electrodo gastado.", "Replace the plug if it's black, wet, or worn."),
+                    B("Prueba con un CDI/bobina prestados del mismo modelo antes de comprar.", "Test with a borrowed CDI/coil from the same model before buying.")],
+              retest: B("Chispa azul constante y la moto enciende en frío y en caliente.", "Steady blue spark and the bike starts cold and hot."),
+              parts: B("CDI y bobina de familia GN125: compara conector pin por pin y número de cables. Colores de cable: UNKNOWN — no te fíes de colores, compara el conector.", "GN125-family CDI and coil: compare the connector pin by pin and the wire count. Wire colors: UNKNOWN — don't trust colors, compare the connector.") },
+            { name: B("No llega gasolina (llave de paso, filtro, manguera o carburador tapado)", "No fuel delivery (petcock, filter, hose, or clogged carburetor)"),
+              test: B("Desconecta la manguera que entra al carburador y abre la llave de paso: debe salir un chorro continuo de gasolina a un envase limpio.", "Disconnect the hose at the carburetor inlet and open the petcock: fuel should flow in a steady stream into a clean container."),
+              tools: B("Envase limpio; destornillador; alicate", "Clean container; screwdriver; pliers"),
+              confirm: B("Sin chorro o chorro débil = llave, filtro o tapa del tanque (respiradero) tapados. Con chorro bueno y bujía seca, el tapón está dentro del carburador.", "No flow or a weak trickle = clogged petcock, filter, or tank-cap vent. Good flow with a dry plug means the blockage is inside the carburetor."),
+              fix: [B("Limpia o cambia el filtro de gasolina y revisa la manguera cuarteada.", "Clean or replace the fuel filter and check for cracked hose."),
+                    B("Abre la tapa del tanque y repite la prueba: si ahora fluye, el respiradero de la tapa está tapado.", "Open the tank cap and repeat: if it flows now, the cap vent is clogged."),
+                    B("Si toca abrir el carburador, limpia chicles (jets) con aire y solvente — nunca con alambre duro.", "If the carb has to come apart, clean the jets with air and solvent — never with hard wire.")],
+              retest: B("Enciende, mantiene el mínimo 2 minutos y acelera sin ahogarse.", "It starts, holds idle for 2 minutes, and revs without bogging."),
+              parts: B("Filtro y manguera genéricos sirven si el diámetro interno es el mismo. Mide antes de comprar.", "Generic filter and hose work if the inner diameter matches. Measure before buying.") },
+            { name: B("Motor ahogado o problema interno (compresión)", "Flooded engine or internal problem (compression)"),
+              test: B("Bujía mojada de gasolina y olor fuerte = ahogada. Si hay chispa y gasolina y aun así no enciende, un taller debe medir compresión.", "A fuel-soaked plug and strong fuel smell = flooded. If there's spark and fuel and it still won't start, a shop must measure compression."),
+              tools: B("Llave de bujía; compresímetro (herramienta de taller)", "Plug wrench; compression tester (shop tool)"),
+              confirm: B("Ahogada: se confirma si enciende tras ventilar. Compresión baja (valor exacto: UNKNOWN — manual del fabricante) = desgaste interno: eso es trabajo de taller.", "Flooded: confirmed if it starts after airing out. Low compression (exact value: UNKNOWN — maker's manual) = internal wear: that's shop work."),
+              fix: [B("Ahogada: cierra la llave, acelera a fondo y da arranque unos segundos para ventilar; luego intenta normal.", "Flooded: close the petcock, hold the throttle wide open, and crank a few seconds to air it out; then try normally."),
+                    B("Compresión baja: no insistas; llévala al taller.", "Low compression: don't keep trying; take it to a shop.")],
+              retest: B("Enciende en frío a la primera o segunda patada/botonazo, sin trucos.", "Starts cold on the first or second try, no tricks."),
+              parts: B("Nada que comprar hasta tener el resultado de compresión. Comprar piezas «por si acaso» es botar la plata.", "Nothing to buy until you have the compression result. Buying parts “just in case” is throwing money away."),
+              pro: B("Medir compresión y cualquier reparación interna del motor (anillos, válvulas, cilindro) requiere herramientas especiales: mecánico profesional.", "Measuring compression and any internal engine repair (rings, valves, cylinder) needs specialized tools: professional mechanic.") }
+          ]
+        },
+        rattle: {
+          safety: false,
+          causes: [
+            { name: B("Tensor de la cadena de distribución flojo, trabado o vencido — SOSPECHOSO #1", "Timing-chain tensioner loose, stuck, or worn out — SUSPECT #1"),
+              test: B("Escucha con el motor en mínimo: el traqueteo de cadena suena del lado del motor y cambia al acelerar suave. Con el motor apagado y frío, un mecánico puede revisar el tensor y el recorrido de la cadena. OJO: esta moto NO tiene varillas (pushrods): quien te hable de «ajustar varillas» no conoce este motor.", "Listen at idle: chain rattle comes from the engine side and changes as you rev gently. With the engine off and cold, a mechanic can check the tensioner and chain travel. NOTE: this bike has NO pushrods — anyone offering a “pushrod adjustment” doesn't know this engine."),
+              tools: B("Oído y una manguera o destornillador largo como estetoscopio casero; llaves para la tapa del tensor (trabajo delicado)", "Your ear plus a hose or long screwdriver as a homemade stethoscope; wrenches for the tensioner cover (delicate work)"),
+              confirm: B("Si el ruido baja o cambia al tensar/revisar el tensor, era la cadena de distribución. Si el tensor ya llegó al final de su recorrido, la cadena está estirada: hay que cambiar el conjunto.", "If the noise drops or changes when the tensioner is checked/adjusted, it was the timing chain. If the tensioner is at the end of its travel, the chain is stretched: replace the set."),
+              fix: [B("Revisa el tensor: que el resorte y el mecanismo avancen y no estén trabados.", "Check the tensioner: the spring and mechanism must advance freely, not stuck."),
+                    B("Si el tensor está bueno pero la cadena tiene juego excesivo, cambia cadena y guías — no solo el tensor.", "If the tensioner is fine but the chain has excess play, replace the chain and guides — not just the tensioner."),
+                    B("Después de cualquier trabajo aquí, verifica el punto (tiempo) del motor antes de encender.", "After any work here, verify engine timing before starting.")],
+              retest: B("Enciende en frío y en caliente: el traqueteo no debe sonar en mínimo ni al acelerar suave.", "Start it cold and hot: no rattle at idle or on gentle revs."),
+              parts: B("Tensor/cadena familia GN125: compara largo de la cadena (número de eslabones), largo y rosca del tensor, y puntos de montaje contra la pieza vieja. «Se parece» no basta.", "GN125-family tensioner/chain: compare chain length (link count), tensioner length and thread, and mounting points against the old part. “Looks the same” is not enough."),
+              pro: B("Cambiar la cadena de distribución y poner el motor a punto requiere precisión y herramientas de sincronización: si no lo has hecho antes, mecánico profesional.", "Replacing the timing chain and setting engine timing takes precision and timing tools: if you haven't done it before, professional mechanic.") },
+            { name: B("Cadena de distribución estirada y guías gastadas", "Stretched timing chain and worn guides"),
+              test: B("El ruido persiste aunque el tensor trabaje bien, y suele empeorar con el motor caliente y con kilometraje alto.", "The noise persists even with a working tensioner, and usually gets worse hot and at high mileage."),
+              tools: B("Llaves para abrir la tapa lateral; linterna", "Wrenches to open the side cover; flashlight"),
+              confirm: B("Cadena con juego visible o guías con surcos profundos = conjunto gastado. Descarta esta causa si la cadena está tensa y las guías lisas.", "Visible chain play or deeply grooved guides = worn set. Eliminate this cause if the chain is taut and the guides are smooth."),
+              fix: [B("Cambia cadena, guías y tensor como conjunto, no por pedazos.", "Replace chain, guides, and tensioner as a set, not piecemeal."),
+                    B("Aprovecha y revisa el nivel y estado del aceite: cadena sin lubricación se gasta rápido.", "While there, check oil level and condition: an unlubricated chain wears fast.")],
+              retest: B("Ruido desaparecido en frío, caliente, mínimo y media aceleración.", "Noise gone cold, hot, at idle and mid-rev."),
+              parts: B("Compra el conjunto comparando eslabones, largo de guías y montajes con lo viejo. Torque de los tornillos de tapas: UNKNOWN — manual del fabricante.", "Buy the set comparing link count, guide length, and mounts with the old ones. Cover bolt torque: UNKNOWN — maker's manual."),
+              pro: B("Trabajo interno de motor: profesional recomendado si no tienes experiencia y el manual a la mano.", "Internal engine work: professional recommended if you lack experience and the manual.") },
+            { name: B("Holgura de válvulas fuera de medida (revisar, no asumir)", "Valve clearance out of spec (check it — don't assume)"),
+              test: B("Un «tic-tic» ligero y rítmico arriba en la culata puede ser holgura de válvulas, pero NO es la primera sospecha en esta moto: primero descarta la cadena. La holgura se mide con galgas (feeler) en frío, con el pistón en su punto.", "A light rhythmic ticking at the top of the head can be valve clearance, but it is NOT the first suspect on this bike: rule out the chain first. Clearance is measured cold with feeler gauges, piston at its timing mark."),
+              tools: B("Galgas de espesores (feeler); llaves para tapas de válvulas", "Feeler gauges; wrenches for the valve covers"),
+              confirm: B("La galga no miente: si la medida sale de la especificación del fabricante (valor exacto: UNKNOWN — manual del propietario / concesionario), era eso. Si está en medida, las válvulas quedan descartadas y vuelve a la cadena.", "The gauge doesn't lie: if the measurement is outside the maker's spec (exact value: UNKNOWN — owner's manual / dealer), that was it. If it's in spec, valves are eliminated — go back to the chain."),
+              fix: [B("Ajusta la holgura al valor del manual — jamás de memoria ni «al ojo».", "Adjust clearance to the manual's value — never from memory or “by eye”."),
+                    B("Si un balancín o el árbol de levas está marcado/gastado, eso ya es taller.", "If a rocker arm or the camshaft is scored/worn, that's shop work.")],
+              retest: B("El tic desaparece y el motor mantiene mínimo estable en frío y caliente.", "The tick is gone and idle is steady cold and hot."),
+              parts: B("Normalmente no lleva repuestos, solo ajuste. Si te venden piezas antes de medir, sospecha.", "Usually no parts, just adjustment. If someone sells you parts before measuring, be suspicious."),
+              pro: B("Si no tienes galgas ni el valor oficial, que lo mida un mecánico: una válvula muy cerrada quema la válvula y sale más caro.", "If you don't have gauges and the official value, have a mechanic measure: a too-tight valve burns and costs far more later.") },
+            { name: B("Algo flojo por fuera: tapa del escape, protectores, tornillos de motor o plásticos", "Something loose outside: exhaust shield, guards, engine bolts, or plastics"),
+              test: B("Con el motor apagado y FRÍO, mueve con la mano el escape, protectores y plásticos. Enciende y presiona cada pieza con un trapo: si el ruido para al presionar, ahí está.", "With the engine off and COLD, wiggle the exhaust, guards, and plastics by hand. Start it and press each piece with a rag: if the noise stops when you press, that's it."),
+              tools: B("Llaves y destornilladores para reapretar; trapo grueso", "Wrenches and screwdrivers to retighten; thick rag"),
+              confirm: B("Ruido que desaparece al presionar o reapretar una pieza = vibración externa, motor sano. Si reapretando todo el ruido sigue dentro del motor, vuelve a las causas 1 y 2.", "Noise that vanishes when you press or tighten a part = external vibration, healthy engine. If everything is tight and the noise is still inside the engine, go back to causes 1 and 2."),
+              fix: [B("Reaprieta tornillos de escape, protectores y soportes de motor. Torque exacto: UNKNOWN — firme sin pasarse, y verifica en el manual.", "Retighten exhaust, guard, and engine-mount bolts. Exact torque: UNKNOWN — snug without overdoing it, and verify in the manual."),
+                    B("Cambia arandelas/gomas de montaje cuarteadas.", "Replace cracked mounting rubbers/washers.")],
+              retest: B("Rueda suave por calle mala: sin traqueteo en ningún rango.", "Ride gently over a rough street: no rattle in any range."),
+              parts: B("Tornillería genérica sirve si rosca y largo son iguales a la pieza vieja. Mide la rosca, no adivines.", "Generic hardware works if thread and length match the old piece. Measure the thread — don't guess.") }
+          ],
+          donotride: [
+            B("El traqueteo viene con el testigo de aceite encendido o nivel de aceite bajo.", "The rattle comes with the oil light on or low oil level."),
+            B("El ruido es un golpe seco y fuerte (como martillazos) que aumenta al acelerar.", "The noise is a hard, heavy knock (like hammer blows) that rises with revs.")
+          ]
+        },
+        stall: {
+          safety: false,
+          causes: [
+            { name: B("Mínimo (ralentí) muy bajo o mezcla pobre por carburador sucio", "Idle set too low or lean mixture from a dirty carburetor"),
+              test: B("Se apaga al soltar el acelerador, sobre todo al llegar a un semáforo. Prueba subiendo un poco el tornillo de mínimo: si deja de apagarse, era ajuste/limpieza.", "It dies when you release the throttle, especially rolling up to a light. Try raising the idle screw slightly: if it stops dying, it was adjustment/cleaning."),
+              tools: B("Destornillador plano", "Flat screwdriver"),
+              confirm: B("Mantiene el mínimo estable tras el ajuste = confirmado. Si ni con mínimo alto se sostiene, el chicle de baja está tapado o hay entrada de aire falsa.", "Holds a steady idle after adjustment = confirmed. If it won't hold even with high idle, the pilot jet is clogged or there's a false air leak."),
+              fix: [B("Ajusta el mínimo con el motor caliente, poco a poco.", "Adjust idle with the engine hot, little by little."),
+                    B("Limpia el carburador y el chicle de baja con aire y solvente.", "Clean the carburetor and pilot jet with air and solvent."),
+                    B("Revisa la manguera de admisión cuarteada (aire falso).", "Check the intake boot for cracks (false air).")],
+              retest: B("5 minutos en mínimo sin apagarse, y no se apaga al frenar de golpe.", "5 minutes idling without dying, and it doesn't stall on a sudden stop."),
+              parts: B("Kit de carburador genérico: compara chicles y agujas uno por uno; los números de chicle importan y son UNKNOWN hasta leer los de tu moto.", "Generic carb kit: compare jets and needles one by one; jet sizes matter and are UNKNOWN until you read the ones in your bike.") },
+            { name: B("Se queda sin gasolina en marcha (respiradero de tapa, filtro o llave)", "Fuel starvation while riding (tank vent, filter, or petcock)"),
+              test: B("Se apaga tras unos minutos rodando y vuelve a encender al rato. Al apagarse, abre la tapa del tanque: si hace «pshh» de vacío y luego enciende, es el respiradero.", "It dies after a few minutes of riding and restarts later. When it dies, open the tank cap: a vacuum “pshh” followed by a restart means the vent."),
+              tools: B("Ninguna especial; envase limpio para la prueba de flujo", "Nothing special; clean container for the flow test"),
+              confirm: B("Con la tapa abierta no se apaga = respiradero tapado. Flujo débil en la manguera = filtro o llave.", "Doesn't die with the cap open = clogged vent. Weak hose flow = filter or petcock."),
+              fix: [B("Limpia el respiradero de la tapa del tanque.", "Clean the tank-cap vent."),
+                    B("Cambia el filtro de gasolina y limpia la llave de paso.", "Replace the fuel filter and clean the petcock.")],
+              retest: B("Rueda 15 minutos seguidos sin apagarse, con el tanque a medio nivel.", "Ride 15 straight minutes without stalling, tank at half."),
+              parts: B("Filtro genérico del mismo diámetro de manguera sirve. Compara antes de pagar.", "A generic filter for the same hose diameter works. Compare before paying.") },
+            { name: B("Falla eléctrica en caliente (CDI o bobina que corta al calentar)", "Heat-related ignition failure (CDI or coil cutting out when hot)"),
+              test: B("Se apaga solo cuando está caliente y no enciende hasta que enfría. Al apagarse, prueba la chispa de inmediato: si no hay chispa en caliente y sí en frío, es eléctrico térmico.", "It dies only when hot and won't restart until it cools. The moment it dies, test spark: no spark hot but spark cold = heat-related electrical."),
+              tools: B("Llave de bujía; bujía de prueba", "Plug wrench; test plug"),
+              confirm: B("Chispa ausente en caliente y presente en frío confirma CDI/bobina/pickup. Si la chispa nunca falla, descarta y vuelve a gasolina.", "Spark missing hot and present cold confirms CDI/coil/pickup. If spark never fails, eliminate this and go back to fuel."),
+              fix: [B("Prueba con un CDI prestado del mismo modelo: es la forma honesta de confirmar antes de comprar.", "Test with a borrowed CDI from the same model: the honest way to confirm before buying."),
+                    B("Cambia solo la pieza que la prueba señaló.", "Replace only the part the test pointed to.")],
+              retest: B("Rueda hasta temperatura plena y déjala en mínimo 10 minutos: no debe apagarse.", "Ride to full temperature and idle 10 minutes: it must not die."),
+              parts: B("CDI familia GN125: conector idéntico pin por pin o no sirve. Colores de cable: UNKNOWN.", "GN125-family CDI: identical connector pin-for-pin or it doesn't count. Wire colors: UNKNOWN.") },
+            { name: B("Válvulas muy cerradas (se apaga en caliente y cuesta encender)", "Valves too tight (stalls hot, hard to restart)"),
+              test: B("Patrón típico: en frío anda bien, en caliente se apaga y no enciende hasta enfriar. Se confirma solo midiendo la holgura con galgas en frío.", "Typical pattern: fine cold, stalls hot and won't restart until cool. Only confirmed by measuring clearance cold with feeler gauges."),
+              tools: B("Galgas de espesores; llaves de tapas de válvulas", "Feeler gauges; valve-cover wrenches"),
+              confirm: B("Holgura por debajo de la especificación (valor: UNKNOWN — manual del fabricante) = confirmado. En medida = descarta esta causa.", "Clearance below spec (value: UNKNOWN — maker's manual) = confirmed. In spec = eliminate this cause."),
+              fix: [B("Ajusta al valor oficial del manual, nunca de memoria.", "Adjust to the official manual value, never from memory.")],
+              retest: B("En caliente se mantiene en mínimo y reenciende de inmediato tras apagarla.", "Hot, it holds idle and restarts immediately after being switched off."),
+              parts: B("Sin repuestos: solo ajuste medido. Si te cobran piezas sin medir, pide la medición por escrito.", "No parts: measured adjustment only. If they charge parts without measuring, ask for the measurement in writing."),
+              pro: B("Sin galgas ni valor oficial, esto lo hace un mecánico: válvula quemada por andar cerrada sale mucho más cara.", "Without gauges and the official value, a mechanic does this: a burnt valve from running tight costs far more.") }
+          ]
+        },
+        power: {
+          safety: false,
+          causes: [
+            { name: B("Embrague (clutch) patinando", "Slipping clutch"),
+              test: B("Al acelerar fuerte en una marcha alta, las revoluciones suben pero la moto no empuja igual. También revisa primero lo gratis: la guaya del clutch debe tener un poco de juego libre en la manilla.", "Under hard acceleration in a high gear, revs climb but the bike doesn't pull to match. First check the free stuff: the clutch cable needs a little free play at the lever."),
+              tools: B("Llaves para ajustar la guaya; oído y tacto", "Wrenches to adjust the cable; ear and feel"),
+              confirm: B("Con el juego libre correcto y sigue patinando en alta = discos de clutch gastados. Si dejó de patinar al dar juego a la guaya, era ajuste.", "With correct free play and it still slips in top gear = worn clutch plates. If adjusting cable play fixed it, it was adjustment."),
+              fix: [B("Ajusta el juego libre de la guaya según el manual (medida exacta: UNKNOWN).", "Adjust cable free play per the manual (exact figure: UNKNOWN)."),
+                    B("Si son los discos: cambia el juego completo de discos y revisa los separadores.", "If it's the plates: replace the full set and inspect the steel plates.")],
+              retest: B("Acelerón en 4ta/5ta: la velocidad sube al ritmo de las revoluciones, sin patinar.", "Hard pull in 4th/5th: speed rises with the revs, no slipping."),
+              parts: B("Discos familia GN125: compara número de discos, diámetro y espesor con los viejos. Nunca por la foto.", "GN125-family plates: compare plate count, diameter, and thickness with the old ones. Never by photo.") },
+            { name: B("Carburador sucio o filtro de aire tapado", "Dirty carburetor or clogged air filter"),
+              test: B("Saca el filtro de aire y míralo contra la luz: si está negro y tupido, la moto se ahoga. Prueba breve sin filtro en sitio limpio: si desarrolla mejor, confirmado.", "Pull the air filter and hold it to the light: black and clogged means the engine is choking. Brief test without it in a clean area: if it pulls better, confirmed."),
+              tools: B("Destornillador; compresor o brocha para el filtro", "Screwdriver; air compressor or brush for the filter"),
+              confirm: B("Mejora clara sin filtro o tras limpiarlo = era admisión. Sin cambio = descarta y sigue.", "Clear improvement without the filter or after cleaning = it was intake. No change = eliminate and move on."),
+              fix: [B("Limpia o cambia el filtro de aire.", "Clean or replace the air filter."),
+                    B("Limpia el carburador completo, con énfasis en el chicle de alta.", "Clean the whole carburetor, especially the main jet.")],
+              retest: B("Desarrolla en todas las marchas y llega a su velocidad normal sin ahogarse.", "Pulls in every gear and reaches its normal speed without bogging."),
+              parts: B("Filtro genérico sirve si sella igual y tiene las mismas medidas. Compara el sello, no solo la forma.", "A generic filter works if it seals the same and matches measurements. Compare the seal, not just the shape.") },
+            { name: B("Freno pegado o cadena de arrastre muy tensa / seca", "Dragging brake or over-tight / dry drive chain"),
+              test: B("Rueda unos metros, toca (con cuidado) el disco o tambor: caliente sin haber frenado = freno pegado. Cadena sin juego o seca y oxidada también roba fuerza.", "Ride a few meters, carefully touch the disc or drum: hot without braking = dragging brake. A chain with no slack, dry and rusty, also steals power."),
+              tools: B("Llaves para tensar cadena; lubricante de cadena", "Wrenches for chain adjustment; chain lube"),
+              confirm: B("La rueda debe girar libre con la moto en el caballete/levantada. Si gira pesada y al liberar el freno o ajustar la cadena mejora, confirmado.", "The wheel must spin freely with the bike raised. If it spins heavy and freeing the brake or adjusting the chain fixes it, confirmed."),
+              fix: [B("Libera y limpia el caliper o el tambor según el caso.", "Free up and clean the caliper or drum as applicable."),
+                    B("Ajusta la cadena con el juego que indica el manual (medida: UNKNOWN) y lubrícala.", "Adjust the chain to the manual's slack figure (value: UNKNOWN) and lube it.")],
+              retest: B("La moto rueda libre al empujarla en neutro y desarrolla normal.", "The bike rolls freely when pushed in neutral and pulls normally."),
+              parts: B("Cadena de arrastre: compara paso y número de eslabones. Piñones: cuenta los dientes y compara el estriado del eje.", "Drive chain: compare pitch and link count. Sprockets: count teeth and compare the shaft splines.") },
+            { name: B("Compresión baja (motor gastado)", "Low compression (worn engine)"),
+              test: B("Si consume aceite, humea y perdió fuerza poco a poco, un taller debe medir compresión antes de gastar en nada más.", "If it burns oil, smokes, and lost power gradually, a shop should measure compression before you spend on anything else."),
+              tools: B("Compresímetro (taller)", "Compression tester (shop)"),
+              confirm: B("Compresión bajo la especificación (valor: UNKNOWN — manual) confirma desgaste interno. En especificación = el motor está sano y la causa es externa.", "Compression below spec (value: UNKNOWN — manual) confirms internal wear. In spec = the engine is healthy and the cause is external."),
+              fix: [B("Con compresión baja: reparación interna en taller (anillos, cilindro, válvulas según lo que se encuentre).", "With low compression: internal repair at a shop (rings, cylinder, valves, as found).")],
+              retest: B("Medición de compresión repetida tras la reparación, dentro de especificación.", "Repeat compression test after repair, within spec."),
+              parts: B("No compres anillos ni pistón sin medir el cilindro primero. Medida estándar y sobremedidas: UNKNOWN hasta medir.", "Don't buy rings or a piston before measuring the cylinder. Standard and oversize figures: UNKNOWN until measured."),
+              pro: B("Reparación interna de motor: mecánico profesional con herramientas de medición.", "Internal engine repair: professional mechanic with measuring tools.") }
+          ]
+        }
+      };
+      KB.smokeex = {
+        safety: false,
+        causes: [
+          { name: B("Humo AZUL: está quemando aceite (anillos, cilindro o sellos de válvula)", "BLUE smoke: burning oil (rings, cylinder, or valve seals)"),
+            test: B("Humo azulado que sale más al acelerar tras bajar una pendiente o al encender en la mañana. Revisa el nivel de aceite cada pocos días: si baja, lo está quemando.", "Bluish smoke, worse when accelerating after coasting downhill or on morning start. Check oil level every few days: if it drops, it's burning it."),
+            tools: B("Varilla/mirilla de nivel; compresímetro (taller) para confirmar", "Dipstick/sight glass; compression tester (shop) to confirm"),
+            confirm: B("Nivel de aceite bajando + humo azul = quema de aceite confirmada. La compresión y una prueba de fugas en el taller dicen si son anillos o sellos.", "Falling oil level + blue smoke = oil burning confirmed. Compression and a leak-down test at a shop tell whether it's rings or seals."),
+            fix: [B("Mantén el nivel de aceite en su marca mientras tanto — rodarla seca la destruye.", "Keep the oil at its mark meanwhile — running it dry destroys it."),
+                  B("La reparación (anillos/sellos) es trabajo interno de taller.", "The repair (rings/seals) is internal shop work.")],
+            retest: B("Tras la reparación: sin humo azul y nivel estable por 500 km.", "After repair: no blue smoke and a stable level over 500 km."),
+            parts: B("Nada sin medir: anillos y pistón dependen de la medida real del cilindro (UNKNOWN hasta medir).", "Nothing without measuring: rings and piston depend on the cylinder's real measurement (UNKNOWN until measured)."),
+            pro: B("Trabajo interno de motor: profesional.", "Internal engine work: professional.") },
+          { name: B("Humo NEGRO: mezcla muy rica (demasiada gasolina)", "BLACK smoke: mixture too rich (too much fuel)"),
+            test: B("Humo negro al acelerar, bujía negra y seca, consumo de gasolina alto. Revisa primero el filtro de aire: tapado ahoga la mezcla.", "Black smoke on acceleration, black dry plug, high fuel consumption. Check the air filter first: a clogged one chokes the mixture."),
+            tools: B("Llave de bujía; destornillador", "Plug wrench; screwdriver"),
+            confirm: B("Bujía negra + filtro tapado o ahogador (choke) quedándose puesto = mezcla rica. Bujía de color café claro = mezcla sana, descarta.", "Black plug + clogged filter or a sticking choke = rich mixture. A light tan plug = healthy mixture, eliminate this."),
+            fix: [B("Limpia o cambia el filtro de aire.", "Clean or replace the air filter."),
+                  B("Revisa que el ahogador regrese completo.", "Check the choke returns fully."),
+                  B("Limpia el carburador y revisa el nivel de la cuba/flotante.", "Clean the carburetor and check float level.")],
+            retest: B("Sin humo negro al acelerar y bujía café claro tras rodar.", "No black smoke on acceleration and a tan plug after a ride."),
+            parts: B("Ajustes del carburador (vueltas de tornillo, nivel de flotante): UNKNOWN — manual del fabricante, no «recetas» de internet.", "Carburetor settings (screw turns, float level): UNKNOWN — maker's manual, not internet “recipes”.") },
+          { name: B("Humo BLANCO breve al encender en frío: condensación normal", "Brief WHITE smoke on cold start: normal condensation"),
+            test: B("Un poco de vapor blanco los primeros minutos en frío, que desaparece al calentar, es agua condensada: normal en un motor enfriado por aire al amanecer.", "A little white vapor in the first cold minutes that vanishes as it warms up is condensed water: normal for an air-cooled engine at dawn."),
+            tools: B("Ninguna: observación", "None: observation"),
+            confirm: B("Desaparece al calentar y el nivel de aceite no baja = normal, no hay falla. Si el «humo blanco» huele dulce o no para nunca, ya no es esto.", "It disappears when warm and oil level holds = normal, no fault. If the “white smoke” smells sweet or never stops, it's not this."),
+            fix: [B("Nada que reparar. Sigue observando nivel de aceite por rutina.", "Nothing to repair. Keep an eye on oil level as routine.")],
+            retest: B("Arranque en frío al día siguiente: mismo vapor breve y se va.", "Next day's cold start: same brief vapor, then gone."),
+            parts: B("Ninguno. No dejes que te vendan repuestos por vapor de condensación.", "None. Don't let anyone sell you parts for condensation vapor.") }
+        ]
+      };
+      KB.electric = {
+        safety: false,
+        causes: [
+          { name: B("Batería que ya no retiene carga", "Battery that no longer holds a charge"),
+            test: B("Cárgala completa, déjala reposar unas horas y mide voltaje; luego da arranque y observa la caída. Si amanece muerta sin haberla usado, o no retiene, es la batería.", "Charge it fully, let it rest a few hours, and measure voltage; then crank and watch the drop. Dead by morning unused, or won't hold charge = the battery."),
+            tools: B("Multímetro; cargador de baterías", "Multimeter; battery charger"),
+            confirm: B("Voltaje que cae en reposo o se desploma al arrancar = batería mala. Si retiene bien, el problema es que la moto no la carga o algo la descarga.", "Voltage that falls at rest or collapses on cranking = bad battery. If it holds fine, the bike isn't charging it or something drains it."),
+            fix: [B("Cambia la batería por una de igual tamaño, bornes y capacidad.", "Replace with the same size, terminals, and capacity."),
+                  B("Limpia los bornes y el cable de tierra.", "Clean terminals and the ground cable.")],
+            retest: B("Tras dos noches sin uso, enciende a la primera.", "After two nights unused, it starts first try."),
+            parts: B("Compara medidas físicas, posición de bornes (+/-) y capacidad contra la vieja. «12V» solo no basta.", "Compare physical size, terminal position (+/−), and capacity with the old one. “12V” alone isn't enough.") },
+          { name: B("La moto no carga: regulador/rectificador o estator", "The bike doesn't charge: regulator/rectifier or stator"),
+            test: B("Con el motor encendido y acelerando suave, el voltaje en la batería debe SUBIR respecto al reposo. Si no sube, no está cargando. Valores exactos de carga: UNKNOWN — manual del fabricante.", "With the engine running and gently revved, battery voltage must RISE versus rest. If it doesn't rise, it's not charging. Exact charging values: UNKNOWN — maker's manual."),
+            tools: B("Multímetro", "Multimeter"),
+            confirm: B("Voltaje que no sube al acelerar = sistema de carga. El regulador se prueba por descarte y el estator midiendo continuidad/resistencia según el manual (valores: UNKNOWN).", "Voltage that doesn't rise with revs = charging system. The regulator is tested by elimination and the stator by continuity/resistance per the manual (values: UNKNOWN)."),
+            fix: [B("Revisa primero conectores quemados o flojos entre estator, regulador y batería: es lo más común y lo más barato.", "First check burnt or loose connectors between stator, regulator, and battery: most common and cheapest."),
+                  B("Cambia solo la pieza que la medición condene.", "Replace only the part the measurement condemns.")],
+            retest: B("Voltaje sube al acelerar y la batería amanece cargada varios días seguidos.", "Voltage rises with revs and the battery wakes up charged several days in a row."),
+            parts: B("Regulador familia GN125: mismo conector y número de pines o no sirve. Colores de cable: UNKNOWN — compara conectores, no colores.", "GN125-family regulator: same connector and pin count or it doesn't count. Wire colors: UNKNOWN — compare connectors, not colors."),
+            pro: B("Si hay que abrir la tapa del estator o las mediciones no cuadran, taller con el manual en la mano.", "If the stator cover must come off or readings don't add up, a shop with the manual in hand.") },
+          { name: B("Consumo parásito: algo queda encendido o un cable pelado descarga la batería", "Parasitic drain: something stays on or a chafed wire drains the battery"),
+            test: B("Batería buena que amanece muerta solo cuando queda conectada en la moto. Con multímetro en serie se mide el consumo con todo apagado (procedimiento de taller).", "A good battery that's dead by morning only when connected to the bike. A meter in series measures the draw with everything off (shop procedure)."),
+            tools: B("Multímetro", "Multimeter"),
+            confirm: B("Consumo con todo apagado mayor a casi cero = hay un drenaje: accesorios directos a la batería, regulador en corto o cable pelado tocando el chasis.", "Any real draw with everything off = a drain: accessories wired straight to the battery, a shorted regulator, or a chafed wire touching the frame."),
+            fix: [B("Desconecta accesorios añadidos (luces extra, cargadores USB) y repite la medición.", "Disconnect added accessories (extra lights, USB chargers) and re-measure."),
+                  B("Revisa el ramal donde roza con el chasis o el manubrio.", "Inspect the harness where it rubs the frame or handlebar.")],
+            retest: B("Tres noches conectada y enciende normal.", "Three nights connected and it starts normally."),
+            parts: B("Cinta y tubería corrugada para proteger el ramal: barato. No cambies piezas eléctricas sin encontrar el drenaje.", "Tape and split-loom to protect the harness: cheap. Don't swap electrical parts before finding the drain.") }
+        ],
+        donotride: [
+          B("Hay humo, chispas u olor a quemado: eso ya es riesgo de incendio, no una simple descarga.", "There's smoke, sparks, or a burning smell: that's a fire risk, not a simple drain.")
+        ]
+      };
+      KB.brakesym = {
+        safety: true,
+        causes: [
+          { name: B("Pastillas (o bandas) gastadas hasta el metal", "Pads (or shoes) worn down to metal"),
+            test: B("Mira el espesor de las pastillas por la ventana del caliper o quita la rueda en el tambor. Chirridos metálicos al frenar = ya está en el metal.", "Look at pad thickness through the caliper window, or pull the drum wheel. Metallic screeching under braking = it's on the metal already."),
+            tools: B("Linterna; llaves si toca desarmar", "Flashlight; wrenches if disassembly is needed"),
+            confirm: B("Pastilla casi sin material de fricción = confirmado. Con buen espesor, el ruido puede ser suciedad o cristalización.", "Almost no friction material left = confirmed. With good thickness, noise may be dirt or glazing."),
+            fix: [B("Cambia las pastillas en pareja, nunca una sola.", "Replace pads as a pair, never just one."),
+                  B("Si el disco está rayado profundo, el taller debe evaluarlo.", "If the disc is deeply scored, a shop must evaluate it.")],
+            retest: B("Frenada firme y silenciosa desde baja velocidad, en un sitio seguro.", "Firm, quiet braking from low speed, in a safe place."),
+            parts: B("Pastillas: compara forma, tamaño y orejas de montaje contra las viejas. En frenos no se adapta: exactas o no se montan.", "Pads: compare shape, size, and mounting ears against the old ones. On brakes nothing gets adapted: exact or they don't go on.") },
+          { name: B("Líquido de frenos bajo, viejo o con aire (palanca esponjosa)", "Brake fluid low, old, or with air (spongy lever)"),
+            test: B("Palanca que se siente esponjosa o que llega muy adentro y mejora bombeando = aire o líquido degradado. Revisa el nivel en el depósito y busca fugas en mangueras.", "A lever that feels spongy or travels too far and firms up when pumped = air or degraded fluid. Check the reservoir level and look for hose leaks."),
+            tools: B("Destornillador para el depósito; líquido de frenos del tipo que indica la tapa (tipo exacto: ver tapa/manual — UNKNOWN si no se lee)", "Screwdriver for the reservoir; brake fluid of the type marked on the cap (exact type: read the cap/manual — UNKNOWN if unreadable)"),
+            confirm: B("Nivel bajo sin fuga visible = pastillas gastadas o fuga pequeña. Tras purgar, palanca firme = era aire.", "Low level with no visible leak = worn pads or a small leak. Firm lever after bleeding = it was air."),
+            fix: [B("Purga el sistema con líquido nuevo del tipo indicado.", "Bleed the system with fresh fluid of the specified type."),
+                  B("Cambia mangueras cuarteadas o con fugas de inmediato.", "Replace cracked or leaking hoses immediately.")],
+            retest: B("Palanca firme al primer intento, sin bombear, y frenada recta.", "Firm lever on the first pull, no pumping, and it brakes straight."),
+            parts: B("Usa SOLO el tipo de líquido marcado en la tapa del depósito. Mezclar tipos daña los sellos.", "Use ONLY the fluid type marked on the reservoir cap. Mixing types destroys seals."),
+            pro: B("Si tras purgar sigue esponjosa, hay una fuga o daño interno: taller. Los frenos no admiten «más o menos».", "If it's still spongy after bleeding, there's a leak or internal damage: shop. Brakes don't accept “more or less”.") },
+          { name: B("Disco alabeado o tambor ovalado (frena a tirones)", "Warped disc or oval drum (grabby, pulsing braking)"),
+            test: B("Al frenar suave sientes pulsaciones en la palanca o la frenada va y viene al ritmo de la rueda.", "Under gentle braking you feel pulsing in the lever, or braking comes and goes with wheel rotation."),
+            tools: B("Comparador de carátula (taller) para medir el disco", "Dial indicator (shop) to measure the disc"),
+            confirm: B("Pulsación sincronizada con la rueda + medición fuera de tolerancia (valor: UNKNOWN — manual) = disco/tambor dañado.", "Pulsing in sync with the wheel + measurement out of tolerance (value: UNKNOWN — manual) = damaged disc/drum."),
+            fix: [B("Cambia el disco o rectifica/cambia el tambor en taller. Nunca «enderezar» un disco en casa.", "Replace the disc or have the drum machined/replaced at a shop. Never “straighten” a disc at home.")],
+            retest: B("Frenadas suaves sin pulsación a varias velocidades.", "Smooth stops with no pulsing at several speeds."),
+            parts: B("Disco: compara diámetro, espesor, número y patrón de tornillos. Si un solo dato difiere, no sirve.", "Disc: compare diameter, thickness, bolt count and pattern. If one figure differs, it doesn't fit."),
+            pro: B("Medición y reemplazo de disco/tambor: taller.", "Disc/drum measurement and replacement: shop.") }
+        ],
+        donotride: [
+          B("La palanca llega al fondo o hay que bombear para que frene algo.", "The lever pulls to the bar or you must pump it to get any braking."),
+          B("Hay fuga de líquido de frenos en mangueras, caliper o depósito.", "Brake fluid is leaking from hoses, caliper, or reservoir."),
+          B("Las pastillas están en el metal y el disco ya está rayado.", "The pads are on the metal and the disc is already scored.")
+        ]
+      };
+      KB.vibsym = {
+        safety: true,
+        causes: [
+          { name: B("Rodamientos de dirección flojos o marcados", "Loose or notchy steering-head bearings"),
+            test: B("Con la rueda delantera en el aire, mueve el manubrio de lado a lado: debe girar suave, sin puntos duros ni «click» en el centro. Empuja las barras hacia adelante y atrás buscando juego.", "With the front wheel in the air, sweep the bars side to side: smooth, with no tight spots or center “click”. Push and pull the forks feeling for play."),
+            tools: B("Gato o ayuda para levantar el frente; llaves de dirección (taller)", "Jack or a helper to lift the front; steering wrenches (shop)"),
+            confirm: B("Juego al empujar las barras o un punto duro al centro = rodamientos de dirección. Sin juego y giro suave = descarta.", "Play when pushing the forks or a notch at center = steering bearings. No play and smooth sweep = eliminate."),
+            fix: [B("Ajuste o cambio de rodamientos en taller: el torque y el procedimiento son del manual (UNKNOWN aquí).", "Bearing adjustment or replacement at a shop: torque and procedure come from the manual (UNKNOWN here).")],
+            retest: B("Sin juego, giro suave, y la moto va recta soltando un segundo el manubrio en sitio seguro.", "No play, smooth sweep, and the bike tracks straight hands-off for a second in a safe place."),
+            parts: B("Rodamientos: compara medidas interior/exterior contra los viejos o contra la muestra física. Nada de «parecidos».", "Bearings: compare inner/outer measurements against the old ones or a physical sample. No “look-alikes”."),
+            pro: B("Dirección = seguridad pura. Este trabajo es de taller, sin discusión.", "Steering is pure safety. This job belongs to a shop, no discussion.") },
+          { name: B("Rueda desbalanceada, rin golpeado o llanta deformada", "Unbalanced wheel, bent rim, or deformed tire"),
+            test: B("Vibración que aparece a cierta velocidad y crece con ella. Gira la rueda en el aire y mira si el rin o la llanta «bailan» de lado o de arriba abajo.", "Vibration that appears at a certain speed and grows with it. Spin the wheel in the air and watch whether the rim or tire wobbles side to side or up and down."),
+            tools: B("Ojo y una referencia fija (destornillador apoyado cerca del rin)", "Your eye and a fixed reference (a screwdriver held near the rim)"),
+            confirm: B("Baile visible del rin/llanta sincronizado con la vibración = confirmado. Rueda derecha y sin baile = busca en motor o cadena.", "Visible wobble of rim/tire in sync with the vibration = confirmed. True wheel with no wobble = look at engine or chain."),
+            fix: [B("Rin golpeado: taller de rines o cambio. Llanta con chichón: cambio inmediato, no se repara.", "Bent rim: wheel shop or replacement. Bulging tire: replace immediately, never repair."),
+                  B("Balanceo en taller si solo es vibración a velocidad.", "Shop balancing if it's only speed vibration.")],
+            retest: B("Rodada a la velocidad donde vibraba: debe ir serena.", "Ride at the speed where it vibrated: it should feel calm."),
+            parts: B("Llanta: misma medida completa que la original (ej.: ancho/perfil/rin). Una medida «casi igual» cambia el manejo.", "Tire: full size identical to the original (width/profile/rim). A “close enough” size changes handling."),
+            pro: B("Enderezar rines y montar llantas con seguridad: taller/llantera.", "Straightening rims and safely mounting tires: shop/tire shop.") },
+          { name: B("Cadena de arrastre con eslabones duros, muy floja o piñones gastados", "Drive chain with stiff links, too loose, or worn sprockets"),
+            test: B("Vibración y tirones al ritmo de la rueda, peor al acelerar. Revisa la cadena buscando eslabones que no doblan y piñones con dientes como «aletas de tiburón».", "Vibration and jerking in rhythm with the wheel, worse under power. Check the chain for links that won't bend and sprockets with “shark-fin” teeth."),
+            tools: B("Llaves para tensar; cepillo y lubricante de cadena", "Adjustment wrenches; chain brush and lube"),
+            confirm: B("Eslabones trabados o dientes deformados = conjunto gastado. Cadena sana con el juego del manual = descarta.", "Stiff links or deformed teeth = worn set. Healthy chain at manual slack = eliminate."),
+            fix: [B("Limpia, lubrica y ajusta la cadena al juego del manual (medida: UNKNOWN).", "Clean, lube, and adjust the chain to manual slack (value: UNKNOWN)."),
+                  B("Si hay eslabones duros o piñones gastados: cambia cadena y piñones como conjunto.", "If there are stiff links or worn sprockets: replace chain and sprockets as a set.")],
+            retest: B("Rodada suave sin tirones ni latigazos de cadena al acelerar y soltar.", "Smooth ride with no jerking or chain slap on throttle on/off."),
+            parts: B("Cadena: mismo paso y eslabones contados. Piñón delantero: compara el estriado del eje (número de estrías) — si difiere, NO sirve aunque «entre».", "Chain: same pitch and counted links. Front sprocket: compare the shaft splines (spline count) — if it differs, it does NOT fit even if it slides on.") },
+          { name: B("Soportes de motor flojos o tornillería suelta tras un trabajo reciente", "Loose engine mounts or hardware after recent work"),
+            test: B("Vibración en todo el cuerpo de la moto que apareció después de un trabajo. Revisa con llave los tornillos de soporte del motor y del escape.", "Whole-bike vibration that appeared after a job. Wrench-check the engine-mount and exhaust bolts."),
+            tools: B("Juego de llaves", "Wrench set"),
+            confirm: B("Algún tornillo flojo y la vibración baja al reapretar = confirmado. Todo firme y vibra igual = vuelve a las causas anteriores.", "A loose bolt and vibration drops after tightening = confirmed. Everything tight and still vibrating = go back to the earlier causes."),
+            fix: [B("Reaprieta soportes de motor y escape. Torque exacto: UNKNOWN — manual; firme y parejo, sin pasarse.", "Retighten engine mounts and exhaust. Exact torque: UNKNOWN — manual; firm and even, don't overdo it.")],
+            retest: B("Rodada en el rango donde vibraba: serena y sin ruidos nuevos.", "Ride in the range where it vibrated: calm, no new noises."),
+            parts: B("Tornillo de reemplazo: misma rosca, largo y grado que el original. El grado importa en soportes de motor.", "Replacement bolt: same thread, length, and grade as the original. Grade matters on engine mounts.") }
+        ],
+        donotride: [
+          B("La dirección tiene juego, se traba o la moto se va de lado sola.", "The steering has play, binds, or the bike pulls to one side by itself."),
+          B("La llanta tiene un chichón (bola) o el rin está rajado.", "The tire has a bulge or the rim is cracked."),
+          B("La vibración viene con ruido metálico y empeora rápido.", "The vibration comes with metallic noise and is getting worse fast.")
+        ]
+      };
+      KB.leak = {
+        safety: true,
+        causes: [
+          { name: B("Manguera de gasolina cuarteada o abrazadera floja", "Cracked fuel hose or loose clamp"),
+            test: B("Con el motor frío y apagado, sigue la manguera desde el tanque al carburador con los dedos y una linterna: la fuga se ve como humedad brillante y huele fuerte.", "Engine cold and off: follow the hose from tank to carburetor with fingers and a flashlight — the leak shows as shiny wetness and smells strong."),
+            tools: B("Linterna; alicate; destornillador", "Flashlight; pliers; screwdriver"),
+            confirm: B("Manguera húmeda o cuarteada justo donde gotea = confirmado. Todo seco = la fuga está en la llave o el carburador.", "Wet or cracked hose right at the drip = confirmed. All dry = the leak is at the petcock or carburetor."),
+            fix: [B("Cambia el tramo de manguera completo, no parches. Aprieta o cambia las abrazaderas.", "Replace the whole hose section — no patches. Tighten or replace the clamps.")],
+            retest: B("Llave abierta 10 minutos con el motor apagado: ni una gota ni olor fuerte.", "Petcock open 10 minutes, engine off: not one drop, no strong smell."),
+            parts: B("Manguera para gasolina del mismo diámetro interno. Manguera «de agua» se deshace con la gasolina: no la uses.", "Fuel-rated hose of the same inner diameter. “Water” hose dissolves in fuel: do not use it.") },
+          { name: B("Llave de paso (grifo) goteando o empaque del tanque", "Leaking petcock or tank seal"),
+            test: B("Goteo constante aunque la llave esté cerrada, o humedad alrededor de la base de la llave.", "Constant drip even with the petcock closed, or wetness around the petcock base."),
+            tools: B("Llaves; envase para drenar con seguridad", "Wrenches; container to drain safely"),
+            confirm: B("Gotea con la llave cerrada = diafragma/empaque de la llave dañado. Confirma visualmente el punto exacto con papel seco.", "Drips with the petcock closed = damaged petcock diaphragm/seal. Confirm the exact point visually with dry paper."),
+            fix: [B("Cambia el empaque o la llave completa. Trabajo con gasolina: al aire libre, sin chispas, motor frío.", "Replace the seal or the whole petcock. Fuel work: outdoors, no sparks, cold engine.")],
+            retest: B("Tanque con gasolina y llave cerrada toda la noche: piso seco en la mañana.", "Fuel in the tank, petcock closed overnight: dry floor in the morning."),
+            parts: B("Llave genérica/GN125: compara la rosca del tanque y el diámetro de salida. La rosca manda: si difiere, no sirve.", "Generic/GN125 petcock: compare the tank thread and outlet diameter. The thread rules: if it differs, it doesn't fit.") },
+          { name: B("Carburador rebosando: flotante trabado o aguja que no sella", "Carburetor overflowing: stuck float or needle not sealing"),
+            test: B("Gasolina saliendo por la manguera de rebose o carburador mojado por fuera, a veces con el motor ahogado. Unos golpecitos suaves en la cuba a veces destraban el flotante — eso ya es una pista.", "Fuel coming out of the overflow hose or a wet carburetor outside, sometimes with a flooded engine. A few gentle taps on the float bowl sometimes free the float — that's already a clue."),
+            tools: B("Destornilladores; kit de limpieza de carburador", "Screwdrivers; carburetor cleaning kit"),
+            confirm: B("Rebose que para al cerrar la llave y vuelve al abrirla = flotante/aguja. Si gotea sin pasar por el carburador, vuelve a las causas 1 y 2.", "Overflow that stops when you close the petcock and returns when opened = float/needle. If it drips without going through the carb, go back to causes 1 and 2."),
+            fix: [B("Abre la cuba, limpia la aguja y su asiento, revisa que el flotante no esté pinchado ni trabado.", "Open the bowl, clean the needle and its seat, check the float isn't punctured or stuck."),
+                  B("Cambia la aguja si la punta está marcada.", "Replace the needle if its tip is scored.")],
+            retest: B("Sin rebose con la llave abierta y el motor apagado por 15 minutos; enciende sin ahogarse.", "No overflow with the petcock open and engine off for 15 minutes; starts without flooding."),
+            parts: B("Aguja/flotante de kit genérico: compara largo y forma contra los viejos pieza por pieza.", "Generic kit needle/float: compare length and shape against the old ones piece by piece.") },
+          { name: B("Fuga de aceite: tapón de drenaje, empaque de tapa o retenes", "Oil leak: drain plug, cover gasket, or seals"),
+            test: B("Limpia bien la zona con el motor frío, rueda poco y busca el punto más ALTO donde aparece el aceite fresco: la fuga nace ahí arriba, no donde gotea abajo.", "Clean the area well with the engine cold, ride a little, and find the HIGHEST point where fresh oil appears: the leak starts up there, not where it drips below."),
+            tools: B("Desengrasante y trapos; linterna; llave del tapón", "Degreaser and rags; flashlight; drain-plug wrench"),
+            confirm: B("Aceite fresco naciendo siempre del mismo punto (tapón, tapa de válvulas, tapa lateral, retén de la palanca de cambios) = origen confirmado.", "Fresh oil always starting at the same point (plug, valve cover, side cover, shift-shaft seal) = origin confirmed."),
+            fix: [B("Tapón: cambia la arandela de sello y aprieta con la mano firme + llave sin pasarte (torque: UNKNOWN — manual).", "Plug: replace the sealing washer and tighten firmly without overdoing it (torque: UNKNOWN — manual)."),
+                  B("Empaques de tapa: cambia el empaque completo, no solo silicona encima.", "Cover gaskets: replace the whole gasket, don't just smear silicone over it."),
+                  B("Retenes: cambio en taller si hay que desarmar.", "Seals: shop replacement if disassembly is needed.")],
+            retest: B("Tras rodar 20 minutos y reposar toda la noche: piso seco y nivel estable.", "After a 20-minute ride and an overnight rest: dry floor, stable level."),
+            parts: B("Empaques familia GN125: compara el contorno completo y cada hueco de tornillo contra el viejo. Retenes: mide diámetro interno, externo y espesor.", "GN125-family gaskets: compare the full outline and every bolt hole against the old one. Seals: measure inner diameter, outer diameter, and thickness."),
+            pro: B("Fuga interna o retén del cigüeñal: taller. Y si el nivel baja rápido, no la ruedes: sin aceite no hay motor.", "Internal leak or crankshaft seal: shop. And if the level drops fast, don't ride: no oil, no engine.") }
+        ],
+        donotride: [
+          B("Gotea gasolina sobre el motor o el escape: riesgo de incendio inmediato.", "Fuel drips onto the engine or exhaust: immediate fire risk."),
+          B("El nivel de aceite baja visible entre salida y salida.", "The oil level visibly drops between one ride and the next."),
+          B("El aceite llega a la llanta o al disco de freno.", "Oil reaches the tire or the brake disc.")
+        ]
+      };
+      /* =============== diagnosis engine =============== */
+      var DS = {
+        es: {
+          yourCase: "Tu caso", ranked: "Causas probables, en orden de probabilidad",
+          tree: "Árbol de decisión", test: "Prueba que confirma", tools: "Herramientas",
+          confirm: "Qué confirma o descarta", fix: "Reparación", retest: "Re-prueba",
+          parts: "Repuestos y compatibilidad", proH: "Cuándo ir a un profesional",
+          dnrH: "No la ruedes si…",
+          ctxH: "Lo que tus respuestas me dicen",
+          safetyFirst: "Este síntoma toca seguridad: va primero que cualquier otra falla.",
+          auditPtr: "¿Ya tienes cotización de un taller? Pásala por la auditoría de precios del Paso 3 antes de aceptar, y usa el guión de negociación que sale de ahí.",
+          partsPtr: "¿Vas a comprar un repuesto genérico o de la familia GN125? Verifícalo medida por medida en el Paso 4 antes de pagar.",
+          ctxRecent: "El problema se relaciona con un trabajo reciente: en el taller se revisa primero lo último que se tocó. Exige que quien hizo el trabajo lo revise sin cobrarte otro diagnóstico.",
+          ctxHotRattle: "Que el traqueteo empeore en caliente apunta más fuerte a la cadena de distribución y su tensor: la cadena se alarga con el calor y el aceite se adelgaza.",
+          ctxColdRattle: "Un traqueteo solo en frío que se quita al calentar puede ser juego inicial de cadena/tensor o aceite muy viejo o muy grueso: igual se revisa el tensor primero.",
+          ctxOilLight: "Marcaste el testigo de aceite: eso manda sobre todo lo demás. Motor apagado hasta saber el nivel y la causa.",
+          ctxFuelSmell: "Marcaste olor a gasolina: revisa fugas con el motor frío antes de seguir diagnosticando cualquier otra cosa.",
+          ctxElecRecent: "Hubo trabajo eléctrico reciente: revisa primero conectores y bornes que se tocaron en ese trabajo.",
+          ctxCarbRecent: "Hubo trabajo de carburador/gasolina reciente: revisa primero mangueras, filtro y conexiones de ese trabajo."
+        },
+        en: {
+          yourCase: "Your case", ranked: "Likely causes, ranked",
+          tree: "Decision tree", test: "Test to confirm", tools: "Tools",
+          confirm: "What confirms or eliminates it", fix: "Repair", retest: "Retest",
+          parts: "Parts and compatibility", proH: "When to get a professional",
+          dnrH: "Do not ride if…",
+          ctxH: "What your answers tell me",
+          safetyFirst: "This symptom is safety-related: it comes before any other fault.",
+          auditPtr: "Already have a shop quote? Run it through the Step 3 price audit before accepting, and use the negotiation script it produces.",
+          partsPtr: "Buying a generic or GN125-family part? Verify it measurement by measurement in Step 4 before paying.",
+          ctxRecent: "The problem follows recent work: a good shop re-checks the last thing touched first. Demand that whoever did the work re-checks it without charging a second diagnosis.",
+          ctxHotRattle: "A rattle that's worse hot points harder at the timing chain and its tensioner: the chain stretches with heat and the oil thins out.",
+          ctxColdRattle: "A cold-only rattle that fades when warm can be initial chain/tensioner play or old/wrong oil: the tensioner still gets checked first.",
+          ctxOilLight: "You marked the oil light: that overrides everything else. Engine off until the level and the cause are known.",
+          ctxFuelSmell: "You marked a fuel smell: check for leaks with a cold engine before diagnosing anything else.",
+          ctxElecRecent: "There was recent electrical work: first re-check the connectors and terminals that job touched.",
+          ctxCarbRecent: "There was recent carb/fuel work: first re-check that job's hoses, filter, and connections."
+        }
+      };
+      function ds(k) { return DS[LANG][k] || DS.es[k]; }
+      var WHEN_K = { start: "wStart", idle: "wIdle", accel: "wAccel", cruise: "wCruise", braking: "wBraking", always: "wAlways" };
+      var TEMP_K = { cold: "tCold", warm: "tWarm", hot: "tHot", any: "tAny" };
+      var RPM_K = { stopped: "rStopped", low: "rLow", mid: "rMid", high: "rHigh" };
+      var RECENT_K = { none: "rcNone", oil: "rcOil", carb: "rcCarb", elec: "rcElec", engine: "rcEngine", chain: "rcChain", crash: "rcCrash", other: "rcOther" };
+
+      var lastDiag = null;
+      function contextNotes(d) {
+        var notes = [];
+        var entry = KB[d.key];
+        if (entry && entry.safety) notes.push(ds("safetyFirst"));
+        if (d.warns.indexOf("oillight") >= 0) notes.push(ds("ctxOilLight"));
+        if (d.warns.indexOf("fuel") >= 0) notes.push(ds("ctxFuelSmell"));
+        if (d.key === "rattle" && d.temp === "hot") notes.push(ds("ctxHotRattle"));
+        if (d.key === "rattle" && d.temp === "cold") notes.push(ds("ctxColdRattle"));
+        if (d.recent === "elec") notes.push(ds("ctxElecRecent"));
+        if (d.recent === "carb") notes.push(ds("ctxCarbRecent"));
+        if (d.recent !== "none" && d.recent !== "") notes.push(ds("ctxRecent"));
+        return notes;
+      }
+      function renderDiagnosis() {
+        var box = document.getElementById("diagnosis");
+        if (!lastDiag) { box.classList.remove("show"); box.innerHTML = ""; return; }
+        var d = lastDiag;
+        var entry = KB[d.key];
+        if (!entry) { box.classList.remove("show"); return; }
+        var symLabel = "";
+        for (var s = 0; s < SYMPTOMS.length; s++) if (SYMPTOMS[s].id === d.key) symLabel = L(SYMPTOMS[s].label);
+        var html = "";
+        html += '<div class="diag-head"><h3>' + esc(ds("yourCase")) + ": " + esc(symLabel) + "</h3>";
+        if (d.detail) html += "<p>«" + esc(d.detail) + "»</p>";
+        html += "<p>" + esc(t(WHEN_K[d.when])) + " · " + esc(t(TEMP_K[d.temp])) + " · " + esc(t(RPM_K[d.rpm])) + " · " + esc(t("qRecent")) + ": " + esc(t(RECENT_K[d.recent])) + "</p></div>";
+
+        html += '<div class="tree">' + esc(ds("tree")) + ": <span>" +
+          (LANG === "es" ? "observación → causa probable → prueba que confirma → reparación → re-prueba"
+                         : "observation → likely cause → confirming test → repair → retest") + "</span></div>";
+
+        var notes = contextNotes(d);
+        if (notes.length) {
+          html += "<h3>" + esc(ds("ctxH")) + "</h3><ul>";
+          for (var n = 0; n < notes.length; n++) html += "<li>" + esc(notes[n]) + "</li>";
+          html += "</ul>";
+        }
+
+        html += "<h3>" + esc(ds("ranked")) + "</h3>";
+        var pros = [];
+        for (var i = 0; i < entry.causes.length; i++) {
+          var c = entry.causes[i];
+          html += '<article class="cause"><h4><span class="rank">#' + (i + 1) + "</span><span>" + esc(L(c.name)) + "</span></h4><dl>";
+          html += "<div><dt>" + esc(ds("test")) + "</dt><dd>" + esc(L(c.test)) + "</dd></div>";
+          html += "<div><dt>" + esc(ds("tools")) + "</dt><dd>" + esc(L(c.tools)) + "</dd></div>";
+          html += "<div><dt>" + esc(ds("confirm")) + "</dt><dd>" + esc(L(c.confirm)) + "</dd></div>";
+          html += "<div><dt>" + esc(ds("fix")) + "</dt><dd><ol>";
+          for (var f = 0; f < c.fix.length; f++) html += "<li>" + esc(L(c.fix[f])) + "</li>";
+          html += "</ol></dd></div>";
+          html += "<div><dt>" + esc(ds("retest")) + "</dt><dd>" + esc(L(c.retest)) + "</dd></div>";
+          html += "<div><dt>" + esc(ds("parts")) + "</dt><dd>" + esc(L(c.parts)) + "</dd></div>";
+          html += "</dl></article>";
+          if (c.pro) pros.push(L(c.pro));
+        }
+
+        html += '<p style="font-weight:600">' + esc(ds("partsPtr")) + "</p>";
+        html += '<p style="font-weight:600">' + esc(ds("auditPtr")) + "</p>";
+
+        if (pros.length) {
+          html += '<div class="probox"><strong>' + esc(ds("proH")) + ":</strong><ul style='margin:0.3rem 0 0;padding-left:1.2rem'>";
+          var seen = {};
+          for (var p = 0; p < pros.length; p++) {
+            if (seen[pros[p]]) continue; seen[pros[p]] = 1;
+            html += "<li>" + esc(pros[p]) + "</li>";
+          }
+          html += "</ul></div>";
+        }
+
+        var dnr = [];
+        if (entry.donotride) for (var k = 0; k < entry.donotride.length; k++) dnr.push(L(entry.donotride[k]));
+        if (d.warns.indexOf("oillight") >= 0) dnr.push(L(B("El testigo de aceite está encendido o el nivel está bajo.", "The oil light is on or the level is low.")));
+        if (d.warns.indexOf("fuel") >= 0 && d.key !== "leak") dnr.push(L(B("Hay olor fuerte a gasolina sin encontrar la fuga.", "There's a strong fuel smell and the leak hasn't been found.")));
+        var anyFlag = FLAGS.some(function (f) { return flagState[f.id]; });
+        if (anyFlag) dnr.push(L(B("Marcaste una falla crítica en el Paso 1: esa manda.", "You marked a critical fault in Step 1: that one rules.")));
+        if (dnr.length) {
+          html += '<div class="donotride"><h4>' + esc(ds("dnrH")) + "</h4><ul>";
+          for (var m = 0; m < dnr.length; m++) html += "<li>" + esc(dnr[m]) + "</li>";
+          html += "</ul></div>";
+        }
+
+        box.innerHTML = html;
+        box.classList.add("show");
+      }
+      document.getElementById("diag-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var key = document.getElementById("symptom").value;
+        if (!key) { document.getElementById("symptom").focus(); return; }
+        var warns = [];
+        for (var id in warnState) if (warnState[id]) warns.push(id);
+        lastDiag = {
+          key: key,
+          detail: document.getElementById("detail").value.trim(),
+          when: document.getElementById("when").value,
+          temp: document.getElementById("temp").value,
+          rpm: document.getElementById("rpm").value,
+          recent: document.getElementById("recent").value,
+          warns: warns
+        };
+        renderDiagnosis();
+        document.getElementById("diagnosis").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      /* =============== STEP 3: price audit =============== */
+      var AS = {
+        es: {
+          needQuote: "Escribe al menos un monto de la cotización para auditarla.",
+          total: "Total de esta cotización",
+          baseRow: "Base documentada",
+          overH: "Alerta: Sobreprecio Detectado",
+          overP: "Esta cotización está {pct}% por encima de tu base documentada — más del límite del 30%. No la aceptes sin negociar o sin una explicación por escrito de la diferencia.",
+          aboveH: "Por encima de la base, pero dentro del margen",
+          aboveP: "Está {pct}% sobre la base documentada: por debajo del límite del 30%. Pregunta igual por la diferencia, renglón por renglón.",
+          okH: "Precio en línea con la base",
+          okP: "Este total no supera la base documentada. Aun así, exige factura detallada y las piezas viejas devueltas.",
+          nobaseH: "Sin base documentada: todavía no hay veredicto",
+          nobaseP: "No comparo contra el aire. Pide 2 o 3 cotizaciones comparables (mismo trabajo, mismos repuestos, por escrito y con fecha) y usa el promedio como base. Cuando la tengas, escríbela en «Base documentada» y vuelve a auditar.",
+          extrasNote: "Ojo: hay cargos en «Extras». Pide que te expliquen cada extra por escrito antes de pagar un solo bolívar o dólar.",
+          scriptH: "Guión de negociación — dilo así, con calma:",
+          copy: "Copiar guión", copied: "¡Copiado!",
+          scriptBase: "«Chamo, ese precio está alto. Tengo otra cotización comparable por {base} con repuestos y mano de obra incluidos, y tu total es {total}. Si puedes igualarlo o explicarme la diferencia por escrito, lo hacemos. Eso sí: necesito la factura detallada por renglón y que me devuelvas todas las piezas viejas.»",
+          scriptNoBase: "«Chamo, antes de cerrar necesito el presupuesto por escrito y detallado: repuestos, mano de obra, consumibles y diagnóstico, cada uno por separado. Lo voy a comparar con otras dos cotizaciones del mismo trabajo. Y al terminar, me entregas las piezas viejas y la factura detallada por renglón.»"
+        },
+        en: {
+          needQuote: "Enter at least one amount from the quote to audit it.",
+          total: "Total of this quote",
+          baseRow: "Documented baseline",
+          overH: "Alert: Overpricing Detected",
+          overP: "This quote is {pct}% above your documented baseline — beyond the 30% limit. Do not accept it without negotiating or a written explanation of the difference.",
+          aboveH: "Above baseline, but within the margin",
+          aboveP: "It is {pct}% over the documented baseline: under the 30% limit. Still ask about the difference, line by line.",
+          okH: "Price in line with the baseline",
+          okP: "This total does not exceed the documented baseline. Still require an itemized bill and the old parts returned.",
+          nobaseH: "No documented baseline: no verdict yet",
+          nobaseP: "I don't compare against thin air. Collect 2 or 3 comparable quotes (same job, same parts, in writing, dated) and use their average as the baseline. When you have it, enter it under “Documented baseline” and audit again.",
+          extrasNote: "Careful: there are “Extras” charges. Have every extra explained in writing before paying a single bolívar or dollar.",
+          scriptH: "Negotiation script — say it calmly, like this:",
+          copy: "Copy script", copied: "Copied!",
+          scriptBase: "“Friend, that price is high. I have another comparable quote for {base} with parts and labor included, and your total is {total}. If you can match it or explain the difference in writing, we'll do it. One condition: I need the bill itemized line by line, and all the old parts returned to me.”",
+          scriptNoBase: "“Friend, before we agree I need the estimate in writing and itemized: parts, labor, consumables, and diagnostics, each listed separately. I'm going to compare it with two other quotes for the same job. And when you're done, I get the old parts back and the final bill itemized line by line.”"
+        }
+      };
+      function as(k) { return AS[LANG][k] || AS.es[k]; }
+      function money(n, cur) {
+        var s = n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return cur === "VES" ? "Bs. " + s : "$" + s;
+      }
+      var lastAudit = null;
+      function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+      function renderAudit() {
+        var out = document.getElementById("audit-out");
+        if (!lastAudit) { out.classList.remove("show"); out.innerHTML = ""; return; }
+        var a = lastAudit;
+        var rows = [[t("aParts"), a.parts], [t("aLabor"), a.labor], [t("aCons"), a.cons], [t("aDiag"), a.diag], [t("aExtras"), a.extras]];
+        var html = '<table class="audit-table"><tbody>';
+        for (var i = 0; i < rows.length; i++) {
+          html += "<tr><td>" + esc(rows[i][0]) + "</td><td>" + esc(money(rows[i][1], a.cur)) + "</td></tr>";
+        }
+        html += '<tr class="total"><td>' + esc(as("total")) + "</td><td>" + esc(money(a.total, a.cur)) + "</td></tr>";
+        if (a.base > 0) html += "<tr><td>" + esc(as("baseRow")) + "</td><td>" + esc(money(a.base, a.cur)) + "</td></tr>";
+        html += "</tbody></table>";
+
+        var cls, head, body;
+        if (a.base > 0) {
+          var pct = Math.round(((a.total - a.base) / a.base) * 100);
+          if (a.total > a.base * 1.30) { cls = "bad"; head = as("overH"); body = as("overP").replace("{pct}", pct); }
+          else if (a.total > a.base) { cls = "warn"; head = as("aboveH"); body = as("aboveP").replace("{pct}", pct); }
+          else { cls = "ok"; head = as("okH"); body = as("okP"); }
+        } else { cls = "warn"; head = as("nobaseH"); body = as("nobaseP"); }
+        html += '<div class="verdict ' + cls + '"><h3>' + esc(head) + "</h3><p style='margin:0'>" + esc(body) + "</p>";
+        if (a.extras > 0) html += '<p style="margin:0.5rem 0 0">' + esc(as("extrasNote")) + "</p>";
+        html += "</div>";
+
+        var script = (a.base > 0 ? as("scriptBase") : as("scriptNoBase"))
+          .replace("{base}", money(a.base, a.cur)).replace("{total}", money(a.total, a.cur));
+        html += '<div class="scriptbox"><strong>' + esc(as("scriptH")) + '</strong><p id="neg-script">' + esc(script) + '</p>' +
+          '<button type="button" class="secondary" id="copy-script">' + esc(as("copy")) + "</button></div>";
+
+        out.innerHTML = html;
+        out.classList.add("show");
+        document.getElementById("copy-script").addEventListener("click", function () {
+          var btn = this;
+          var text = document.getElementById("neg-script").textContent;
+          function done() { btn.textContent = as("copied"); setTimeout(function () { btn.textContent = as("copy"); }, 2000); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else fallback();
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { /* leave text visible to copy by hand */ }
+            document.body.removeChild(ta);
+          }
+        });
+      }
+      document.getElementById("audit-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var a = {
+          parts: num("a-parts"), labor: num("a-labor"), cons: num("a-cons"),
+          diag: num("a-diag"), extras: num("a-extras"), base: num("a-base"),
+          cur: document.getElementById("a-currency").value
+        };
+        a.total = a.parts + a.labor + a.cons + a.diag + a.extras;
+        var out = document.getElementById("audit-out");
+        if (a.total <= 0) {
+          lastAudit = null;
+          out.innerHTML = '<div class="verdict warn"><p style="margin:0">' + esc(as("needQuote")) + "</p></div>";
+          out.classList.add("show");
+          return;
+        }
+        lastAudit = a;
+        renderAudit();
+        out.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      /* =============== STEP 4: parts fit checker =============== */
+      var CHECKS = [
+        { id: "dim", q: B("Dimensiones", "Dimensions"),
+          sub: B("Largo, ancho, diámetro y espesor medidos con la pieza vieja al lado — no de memoria.", "Length, width, diameter, and thickness measured with the old part beside it — not from memory.") },
+        { id: "conn", q: B("Conectores", "Connectors"),
+          sub: B("Mismo conector, mismo número de pines y misma posición. Los colores de cable son UNKNOWN: manda el conector.", "Same connector, same pin count and layout. Wire colors are UNKNOWN: the connector is what counts.") },
+        { id: "thread", q: B("Rosca", "Thread"),
+          sub: B("Diámetro y paso de rosca iguales. Si entra forzado, NO es la rosca: se daña la pieza y el motor.", "Same thread diameter and pitch. If it goes in forced, it's NOT the thread: you'll damage the part and the engine.") },
+        { id: "spline", q: B("Estriado (spline)", "Splines"),
+          sub: B("Cuenta las estrías del eje y de la pieza: deben coincidir en número y forma.", "Count the splines on the shaft and the part: number and shape must match.") },
+        { id: "cable", q: B("Largo de guaya / cable", "Cable length"),
+          sub: B("Compara el largo total y el recorrido libre contra la guaya vieja, puesta una al lado de la otra.", "Compare total length and free travel against the old cable, laid side by side.") },
+        { id: "mount", q: B("Puntos de montaje", "Mounting points"),
+          sub: B("Huecos, orejas y soportes en el mismo sitio y a la misma distancia. «Casi» no monta.", "Holes, ears, and brackets in the same place at the same spacing. “Almost” doesn't mount.") }
+      ];
+      var SEG = [
+        { v: "same", label: B("Idéntico", "Identical") },
+        { v: "adapt", label: B("Distinto, adaptable", "Different, adaptable") },
+        { v: "no", label: B("No compatible", "Not compatible") },
+        { v: "na", label: B("No aplica", "Doesn't apply") }
+      ];
+      var partState = {};
+      function buildPartChecks() {
+        var box = document.getElementById("part-checks");
+        var html = "";
+        for (var i = 0; i < CHECKS.length; i++) {
+          var c = CHECKS[i];
+          html += '<div class="checkrow"><div class="q">' + esc(L(c.q)) + "<small>" + esc(L(c.sub)) + '</small></div><div class="seg" role="group" aria-label="' + esc(L(c.q)) + '">';
+          for (var j = 0; j < SEG.length; j++) {
+            html += '<button type="button" data-check="' + c.id + '" data-v="' + SEG[j].v + '" aria-pressed="' + (partState[c.id] === SEG[j].v ? "true" : "false") + '">' + esc(L(SEG[j].label)) + "</button>";
+          }
+          html += "</div></div>";
+        }
+        box.innerHTML = html;
+        var btns = box.querySelectorAll("button[data-check]");
+        for (var k = 0; k < btns.length; k++) {
+          btns[k].addEventListener("click", function () {
+            var id = this.getAttribute("data-check"), v = this.getAttribute("data-v");
+            partState[id] = partState[id] === v ? null : v;
+            var sibs = box.querySelectorAll('button[data-check="' + id + '"]');
+            for (var m = 0; m < sibs.length; m++) sibs[m].setAttribute("aria-pressed", sibs[m].getAttribute("data-v") === partState[id] ? "true" : "false");
+            renderFitVerdict();
+          });
+        }
+      }
+      function renderFitVerdict() {
+        var box = document.getElementById("fit-verdict");
+        var name = document.getElementById("part-name").value.trim();
+        var answered = 0, hasNo = false, hasAdapt = false;
+        for (var i = 0; i < CHECKS.length; i++) {
+          var v = partState[CHECKS[i].id];
+          if (v) answered++;
+          if (v === "no") hasNo = true;
+          if (v === "adapt") hasAdapt = true;
+        }
+        if (!answered && !hasNo) { box.classList.remove("show"); box.innerHTML = ""; return; }
+        var cls, head, body;
+        var label = name ? "«" + name + "»" : L(B("Ese repuesto", "That part"));
+        if (hasNo) {
+          cls = "bad";
+          head = L(B("NO LO USES", "DO NOT USE"));
+          body = L(B(label + " tiene al menos un punto NO compatible. Ni forzado ni «con un ajuste» entra en frenos, dirección, motor o transmisión: devuelve la pieza y busca la correcta comparando contra la vieja.", label + " has at least one NOT-compatible point. Nothing gets forced or “made to fit” in brakes, steering, engine, or drive: return the part and find the correct one by comparing against the old."));
+        } else if (answered < CHECKS.length) {
+          cls = "warn";
+          head = L(B("Veredicto incompleto", "Incomplete verdict"));
+          body = L(B("Marcaste " + answered + " de " + CHECKS.length + " puntos. La compatibilidad no se promete a medias: termina de comparar antes de pagar o montar.", "You've marked " + answered + " of " + CHECKS.length + " points. Fitment is never promised halfway: finish comparing before paying or mounting."));
+        } else if (hasAdapt) {
+          cls = "warn";
+          head = L(B("SE PUEDE ADAPTAR — con condiciones", "CAN BE ADAPTED — with conditions"));
+          body = L(B(label + " coincide en lo esencial pero pide adaptación en algún punto. Condiciones: que la adaptación no toque frenos, dirección ni soportes estructurales; que la haga alguien con experiencia; y que tras montar se haga la re-prueba completa. Si la «adaptación» es forzar, limar piezas de seguridad o inventar montajes: no lo uses.", label + " matches on the essentials but needs adaptation somewhere. Conditions: the adaptation must not touch brakes, steering, or structural mounts; someone experienced must do it; and after fitting, run the full retest. If the “adaptation” means forcing, grinding safety parts, or inventing mounts: do not use it."));
+        } else {
+          cls = "ok";
+          head = L(B("SIRVE (fits)", "FITS"));
+          body = L(B(label + " coincide con la pieza vieja en los seis puntos: dimensiones, conectores, rosca, estriado, largo de guaya y montaje. Aun así, al montar compara una última vez pieza contra pieza antes de apretar.", label + " matches the old part on all six points: dimensions, connectors, thread, splines, cable length, and mounting. Even so, on fitting, compare part against part one last time before tightening."));
+        }
+        box.innerHTML = '<div class="verdict ' + cls + '"><h3>' + esc(head) + '</h3><p style="margin:0">' + esc(body) + "</p></div>";
+        box.classList.add("show");
+      }
+      document.getElementById("part-name").addEventListener("input", renderFitVerdict);
+
+      /* =============== language toggle =============== */
+      document.getElementById("lang-es").addEventListener("click", function () { LANG = "es"; applyLang(); });
+      document.getElementById("lang-en").addEventListener("click", function () { LANG = "en"; applyLang(); });
+
+      /* =============== PWA: install prompt + service worker =============== */
+      var deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById("install-btn").classList.add("show");
+      });
+      document.getElementById("install-btn").addEventListener("click", function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () {
+          deferredPrompt = null;
+          document.getElementById("install-btn").classList.remove("show");
+        });
+      });
+      window.addEventListener("appinstalled", function () {
+        document.getElementById("install-btn").classList.remove("show");
+      });
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("assets/sw.js").catch(function () {
+            /* If the host restricts service-worker scope, the app still works
+               normally online and as a home-screen shortcut. */
+          });
+        });
+      }
+
+      applyLang();
+    </script>
+  </body>
+</html>

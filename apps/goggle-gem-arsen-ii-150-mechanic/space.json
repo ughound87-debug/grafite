@@ -1,0 +1,8 @@
+{
+  "runtime": "static",
+  "platformVersion": 15,
+  "entry": "index.html",
+  "name": "Goggle Gem – Arsen II 150 Mechanic",
+  "slug": "goggle-gem-arsen-ii-150-mechanic",
+  "managedCronJobs": []
+}
